@@ -4,7 +4,7 @@ Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); s
 
 - [ ] MP-1a: the interface commit (traits and types, `todo!()` bodies) is reviewed by an Opus trait review before any body is written.
 - [x] (15.12.2026) MP-1b: `Map`, `TilesLayer`, `PlacesLayer`, the registry, the texts (en, de) and the kit rows, with bodies.
-- [ ] MP-1c: the store over the object model (fs-objects) [done, 15.12.2026: crate `fs-map-store`], the catalog (`commands.json`, `types.bin`, texts). Full review before a tag (rights, audience, privacy).
+- [ ] MP-1c: the store over the object model (fs-objects) [done, 15.12.2026: crate `fs-map-store`], the catalog [done, 15.12.2026: `catalog/commands.json`, `catalog/forms.json`, texts en/de; `types.bin` still open]. Full review before a tag (rights, audience, privacy).
 - [ ] A bounded query by owner in the object model: the store reads all maps of the type and filters by owner in memory; ask for an owner filter in fs-objects.
 - [ ] The record and layer limits come from the settings profile store; until it is usable the shipped defaults (10 000 layers, 1 MiB) are handed in by the composition root.
 - [ ] MP-1d: the service on the module kit (`ServiceStart`, `OwnerOnly`, `type_registry()`). Full review before a tag.
@@ -22,5 +22,6 @@ Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); s
 - [ ] Later: layer description text; a per-layer style override once the map style catalog exists.
 - [ ] Tag gates: a full review (rights, privacy, files) before the tags of MP-1c and MP-1d; the `[patch]` block goes before any tag.
 - [ ] Two lines of the host side stay in other repos: the host runs the region downloads on the person's own seat, and the host source list reads the saved regions from here.
+- [ ] The capability keys `map.*` and `layer.*` are listed in the capability list of fs-kernel-interfaces (like `document.*`); until then they are unknown keys that a reader accepts.
 
 Prepared with the help of an AI assistant (Claude).

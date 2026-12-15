@@ -1,0 +1,411 @@
+{
+  "module": "map",
+  "version": "0.0.1",
+  "contract": "map",
+  "contract_version": "0.1.0",
+  "scope": "own-contract",
+  "form_source_level": 1,
+  "requires": [
+    {
+      "module": "person",
+      "required": true,
+      "at_least": "0.7.0"
+    }
+  ],
+  "commands": [
+    {
+      "capability": "map.list",
+      "object": "Map",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "map.cmd.list",
+      "access": "read",
+      "params": [
+        {
+          "path": "cursor",
+          "type": "text",
+          "label": "map.param.cursor",
+          "hint": "map.hint.cursor",
+          "order": 1
+        },
+        {
+          "path": "limit",
+          "type": "number",
+          "label": "map.param.limit",
+          "hint": "map.hint.limit",
+          "order": 2,
+          "min": 1,
+          "max": 500
+        }
+      ],
+      "help": {
+        "topic": "map-list",
+        "text": {
+          "en": "List your maps, one page at a time, in the order they were made. Only your own maps are listed. Optional: cursor (the next page) and limit. The answer is map-list:<n> for the maps of the page, with :more when another page follows, and the cursor in the record.",
+          "de": "Listet deine Karten seitenweise auf, in der Reihenfolge, in der sie angelegt wurden. Nur deine eigenen Karten werden gelistet. Wahlweise: cursor (naechste Seite) und limit. Die Antwort ist map-list:<n> fuer die Karten der Seite, mit :more, wenn eine weitere Seite folgt, und dem Cursor im Datensatz."
+        }
+      }
+    },
+    {
+      "capability": "map.get",
+      "object": "Map",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "map.cmd.get",
+      "access": "read",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "map.param.id",
+          "hint": "map.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "map-get",
+        "text": {
+          "en": "Look up one of your maps by its id. The answer is its record and the word map-found; the whole map is the form single-record with the id as scope. An unknown id, and the map of someone else, are refused alike with unknown-record.",
+          "de": "Sucht eine deiner Karten ueber ihre Id. Die Antwort ist ihr Datensatz und das Wort map-found; die ganze Karte ist die Form single-record mit der Id als Bereich. Eine unbekannte Id und die Karte eines anderen Menschen werden gleich mit unknown-record abgelehnt."
+        }
+      }
+    },
+    {
+      "capability": "map.create",
+      "object": "Map",
+      "activity": "Create",
+      "call": "FormSource.invoke",
+      "label": "map.cmd.create",
+      "access": "write",
+      "params": [
+        {
+          "path": "name",
+          "type": "text",
+          "label": "map.name",
+          "hint": "map.hint.name",
+          "order": 1,
+          "required": true,
+          "group": "map.group.basic"
+        },
+        {
+          "path": "lat",
+          "type": "number",
+          "label": "map.lat",
+          "hint": "map.hint.lat",
+          "order": 2,
+          "required": true,
+          "group": "map.group.view"
+        },
+        {
+          "path": "lon",
+          "type": "number",
+          "label": "map.lon",
+          "hint": "map.hint.lon",
+          "order": 3,
+          "required": true,
+          "group": "map.group.view"
+        },
+        {
+          "path": "zoom",
+          "type": "number",
+          "label": "map.zoom",
+          "hint": "map.hint.zoom",
+          "order": 4,
+          "required": true,
+          "group": "map.group.view"
+        },
+        {
+          "path": "style",
+          "type": "text",
+          "label": "map.style",
+          "hint": "map.hint.style",
+          "order": 5,
+          "group": "map.group.basic"
+        },
+        {
+          "path": "sharing",
+          "type": "text",
+          "label": "map.sharing",
+          "hint": "map.hint.sharing",
+          "order": 6,
+          "group": "map.group.basic"
+        }
+      ],
+      "help": {
+        "topic": "map-create",
+        "text": {
+          "en": "Create a map: a name and the view it opens at (latitude, longitude, zoom). The style and the sharing profile are optional; the module has defaults. A new map is private to you. The answer is the id of the new map; it is at its first revision.",
+          "de": "Legt eine Karte an: einen Namen und die Ansicht, mit der sie sich oeffnet (Breite, Laenge, Zoom). Stil und Freigabeprofil sind wahlweise; das Modul hat Standardwerte. Eine neue Karte ist nur fuer dich. Die Antwort ist die Id der neuen Karte; sie ist in ihrer ersten Fassung."
+        }
+      }
+    },
+    {
+      "capability": "map.update",
+      "object": "Map",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "map.cmd.update",
+      "access": "write",
+      "expect": "required",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "map.param.id",
+          "hint": "map.hint.id",
+          "order": 1
+        },
+        {
+          "path": "name",
+          "type": "text",
+          "label": "map.name",
+          "hint": "map.hint.name",
+          "order": 2,
+          "group": "map.group.basic"
+        },
+        {
+          "path": "lat",
+          "type": "number",
+          "label": "map.lat",
+          "hint": "map.hint.lat",
+          "order": 3,
+          "group": "map.group.view"
+        },
+        {
+          "path": "lon",
+          "type": "number",
+          "label": "map.lon",
+          "hint": "map.hint.lon",
+          "order": 4,
+          "group": "map.group.view"
+        },
+        {
+          "path": "zoom",
+          "type": "number",
+          "label": "map.zoom",
+          "hint": "map.hint.zoom",
+          "order": 5,
+          "group": "map.group.view"
+        },
+        {
+          "path": "style",
+          "type": "text",
+          "label": "map.style",
+          "hint": "map.hint.style",
+          "order": 6,
+          "group": "map.group.basic"
+        },
+        {
+          "path": "sharing",
+          "type": "text",
+          "label": "map.sharing",
+          "hint": "map.hint.sharing",
+          "order": 7,
+          "group": "map.group.basic"
+        }
+      ],
+      "help": {
+        "topic": "map-update",
+        "text": {
+          "en": "Change what you name of a map: its name, the view it opens at, the style or the sharing profile. What you leave out stays. The revision you saw is required in the expect slot: if the map changed since, nothing is written and the call answers conflict (409).",
+          "de": "Aendert, was du bei einer Karte nennst: Name, Ansicht, Stil oder Freigabeprofil. Was du weglaesst, bleibt. Die Fassung, die du sahst, ist Pflicht im Feld expect: hat sich die Karte seither geaendert, wird nichts geschrieben und der Aufruf antwortet conflict (409)."
+        }
+      }
+    },
+    {
+      "capability": "layer.add",
+      "object": "Map",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "layer.cmd.add",
+      "access": "write",
+      "expect": "required",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "map.param.id",
+          "hint": "map.hint.id",
+          "order": 1
+        },
+        {
+          "path": "kind",
+          "type": "text",
+          "label": "layer.kind",
+          "hint": "layer.hint.kind",
+          "order": 2,
+          "required": true,
+          "group": "layer.group.basic"
+        },
+        {
+          "path": "source",
+          "type": "text",
+          "label": "layer.source",
+          "hint": "layer.hint.source",
+          "order": 3,
+          "group": "layer.group.tiles"
+        },
+        {
+          "path": "place-kind",
+          "type": "text",
+          "label": "layer.place-kind",
+          "hint": "layer.hint.place-kind",
+          "order": 4,
+          "group": "layer.group.places"
+        },
+        {
+          "path": "group",
+          "type": "text",
+          "label": "layer.group",
+          "hint": "layer.hint.group",
+          "order": 5,
+          "group": "layer.group.places"
+        },
+        {
+          "path": "area.west",
+          "type": "number",
+          "label": "layer.west",
+          "hint": "layer.hint.edge",
+          "order": 6,
+          "group": "layer.group.places"
+        },
+        {
+          "path": "area.south",
+          "type": "number",
+          "label": "layer.south",
+          "hint": "layer.hint.edge",
+          "order": 7,
+          "group": "layer.group.places"
+        },
+        {
+          "path": "area.east",
+          "type": "number",
+          "label": "layer.east",
+          "hint": "layer.hint.edge",
+          "order": 8,
+          "group": "layer.group.places"
+        },
+        {
+          "path": "area.north",
+          "type": "number",
+          "label": "layer.north",
+          "hint": "layer.hint.edge",
+          "order": 9,
+          "group": "layer.group.places"
+        }
+      ],
+      "help": {
+        "topic": "layer-add",
+        "text": {
+          "en": "Put a layer on top of a map. The kind says what it is (layer.tiles with a source name, layer.places with an area and optionally a kind and a group of places). Only what this module owns is checked: a layer the map has already is refused, a source is only a name and is not looked up. The revision you saw is required in expect.",
+          "de": "Legt eine Ebene oben auf eine Karte. Die Art sagt, was sie ist (layer.tiles mit einem Quellnamen, layer.places mit einem Gebiet und wahlweise Art und Gruppe der Orte). Geprueft wird nur, was dieses Modul besitzt: eine Ebene, die die Karte schon hat, wird abgelehnt; eine Quelle ist nur ein Name und wird nicht nachgeschlagen. Die Fassung, die du sahst, ist Pflicht in expect."
+        }
+      }
+    },
+    {
+      "capability": "layer.remove",
+      "object": "Map",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "layer.cmd.remove",
+      "access": "write",
+      "expect": "required",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "map.param.id",
+          "hint": "map.hint.id",
+          "order": 1
+        },
+        {
+          "path": "layer",
+          "type": "text",
+          "label": "layer.id",
+          "hint": "layer.hint.id",
+          "order": 2,
+          "required": true
+        }
+      ],
+      "help": {
+        "topic": "layer-remove",
+        "text": {
+          "en": "Take one layer out of a map, by its id. The revision you saw is required in expect.",
+          "de": "Nimmt eine Ebene aus einer Karte, ueber ihre Id. Die Fassung, die du sahst, ist Pflicht in expect."
+        }
+      }
+    },
+    {
+      "capability": "layer.move",
+      "object": "Map",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "layer.cmd.move",
+      "access": "write",
+      "expect": "required",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "map.param.id",
+          "hint": "map.hint.id",
+          "order": 1
+        },
+        {
+          "path": "layer",
+          "type": "text",
+          "label": "layer.id",
+          "hint": "layer.hint.id",
+          "order": 2,
+          "required": true
+        },
+        {
+          "path": "position",
+          "type": "number",
+          "label": "layer.position",
+          "hint": "layer.hint.position",
+          "order": 3,
+          "required": true,
+          "min": 0
+        }
+      ],
+      "help": {
+        "topic": "layer-move",
+        "text": {
+          "en": "Move one layer of a map to a position in the drawing order (0 is the bottom). The revision you saw is required in expect.",
+          "de": "Verschiebt eine Ebene einer Karte an eine Stelle der Zeichenfolge (0 ist unten). Die Fassung, die du sahst, ist Pflicht in expect."
+        }
+      }
+    }
+  ]
+}

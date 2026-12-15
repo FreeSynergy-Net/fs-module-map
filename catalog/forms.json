@@ -1,0 +1,54 @@
+[
+  {
+    "name": "rows",
+    "version": "1.0.0",
+    "type": "Map",
+    "map": {
+      "items": "Map",
+      "label": "name",
+      "columns": [
+        "style",
+        "layers",
+        "updated"
+      ]
+    },
+    "fields": {
+      "name": "text",
+      "style": "text",
+      "layers": "number",
+      "updated": "time"
+    }
+  },
+  {
+    "name": "single-record",
+    "version": "1.2.0",
+    "type": "Map",
+    "map": {
+      "item": "Map",
+      "label": "name",
+      "fields": [
+        "style",
+        "sharing",
+        "lat",
+        "lon",
+        "zoom",
+        "layer"
+      ],
+      "actions": [
+        "map.update",
+        "layer.add",
+        "layer.remove",
+        "layer.move"
+      ]
+    },
+    "fields": {
+      "name": "text",
+      "style": "text",
+      "sharing": "text",
+      "lat": "number",
+      "lon": "number",
+      "zoom": "number",
+      "layer": "text"
+    }
+  }
+]

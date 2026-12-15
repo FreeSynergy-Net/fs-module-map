@@ -137,6 +137,8 @@ impl LayerReader for PlacesLayerReader {
         let bad = || Refusal::new(MapCode::BadRecord);
         let number = |name: &FieldName| match record.get(name) {
             Some(FieldValue::Number(n)) => Ok(*n),
+            // A command hands the edges in as text; a store hands them back as numbers: both are read here, once.
+            Some(FieldValue::Text(t)) => t.trim().parse::<f64>().map_err(|_| bad()),
             _ => Err(bad()),
         };
         let text = |name: &FieldName| match record.get(name) {
