@@ -899,6 +899,7 @@ dependencies = [
  "fs-person-service",
  "fs-rpc",
  "fs-tiles",
+ "fs-types",
  "serde_json",
  "tempfile",
  "tokio",

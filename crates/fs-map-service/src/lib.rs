@@ -14,9 +14,11 @@
 
 mod args;
 mod catalog;
+mod catalog_file;
 mod commands;
 mod compose;
 mod core;
+mod describe;
 mod errors;
 mod forms;
 mod limits;
@@ -28,8 +30,13 @@ mod service;
 mod start;
 
 pub use catalog::{COMMANDS, FORMS};
+pub use catalog_file::{read_type_catalog, type_catalog_bytes, type_registry};
 pub use compose::{build, build_over};
 pub use core::MapCore;
+pub use describe::{
+    MAP, MapType, OFFLINE_REGION, PLACES_LAYER, PlacesLayerType, RegionType, TILES_LAYER,
+    TilesLayerType,
+};
 pub use forms::{
     COMMAND_CREATE, COMMAND_GET, COMMAND_LAYER_ADD, COMMAND_LAYER_MOVE, COMMAND_LAYER_REMOVE,
     COMMAND_LIST, COMMAND_REGION_CANCEL, COMMAND_REGION_CREATE, COMMAND_REGION_DOWNLOAD,

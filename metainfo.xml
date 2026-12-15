@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>net.freesynergy.modules.Map</id>
+  <extends>net.freesynergy.Starter</extends>
+  <name>Map</name>
+  <summary>FreeSynergy module map: saved maps with their layers and offline map regions, stored as objects</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-map</url>
+  <custom>
+    <value key="fs:provides">map@0.1.0</value>
+  </custom>
+  <releases>
+    <release version="0.0.1"/>
+  </releases>
+</component>

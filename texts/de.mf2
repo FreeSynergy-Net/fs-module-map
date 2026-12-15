@@ -90,6 +90,7 @@ region.name = Name
 region.source = Quelle
 region.zoom-min = Kleinste Zoomstufe
 region.zoom-max = Groesste Zoomstufe
+region.state = Zustand
 region.tiles = Kacheln
 region.bytes = Bytes
 region.code = Grund

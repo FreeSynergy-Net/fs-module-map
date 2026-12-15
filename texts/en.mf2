@@ -90,6 +90,7 @@ region.name = Name
 region.source = Source
 region.zoom-min = Lowest zoom
 region.zoom-max = Highest zoom
+region.state = State
 region.tiles = Tiles
 region.bytes = Bytes
 region.code = Reason
