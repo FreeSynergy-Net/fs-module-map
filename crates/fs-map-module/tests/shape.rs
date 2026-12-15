@@ -1,0 +1,83 @@
+//! The shape of the interface: the two traits are object-safe and thread-safe, the names check their form, and the plan counts
+//! without a source.
+//!
+//! Pattern: Specification - each test is one promise of the interface.
+
+use fs_geo::{Bounds, Latitude, Longitude};
+use fs_kernel_decision::{ReasonCode, Why};
+use fs_map_module::{
+    Cancelled, Downloading, Failed, Layer, LayerKind, MapCode, MapName, OfflineRegion, Planned,
+    Ready, Refusal, RegionId, RegionState, SourceName, StyleName,
+};
+use fs_tiles::{RegionName, TileLimits, Zoom, ZoomRange};
+use fs_types::ObjectId;
+use fs_types::coded::ErrorCode;
+use fs_types::contract_name::CheckedName;
+
+fn thread_safe<T: ?Sized + Send + Sync>() {}
+
+#[test]
+fn the_traits_are_object_safe_and_thread_safe() {
+    thread_safe::<dyn Layer>();
+    thread_safe::<dyn RegionState>();
+    let states: Vec<Box<dyn RegionState>> = vec![
+        Box::new(Planned),
+        Box::new(Cancelled),
+        Box::new(Downloading::new(
+            fs_tiles::TileCount::new(0),
+            fs_tiles::ByteSize::new(0),
+        )),
+        Box::new(Failed::new(fs_tiles::TileCode::Policy)),
+        Box::new(Ready::new(
+            fs_map_module::PackageName::fixed("package.demo"),
+            fs_tiles::ByteSize::new(1),
+        )),
+    ];
+    let names: Vec<String> = states.iter().map(|s| s.name().to_string()).collect();
+    assert_eq!(names.len(), 5);
+    assert!(names.iter().all(|n| n.starts_with("region.")));
+}
+
+#[test]
+fn names_keep_their_form() {
+    assert!(LayerKind::parse("layer.tiles").is_ok());
+    assert!(SourceName::parse("Tiles").is_err());
+    assert!(StyleName::parse("").is_err());
+    assert!(MapName::new("My hiking map").is_ok());
+    assert!(MapName::new("   ").is_err());
+}
+
+#[test]
+fn every_refusal_is_a_reason_of_its_own() {
+    for &code in MapCode::ALL {
+        let reason = Refusal::new(code).code();
+        assert_eq!(reason.as_str(), format!("map.{}", code.as_str()));
+        assert_ne!(reason, ReasonCode::fixed("map.refused"));
+    }
+}
+
+#[test]
+fn a_plan_counts_without_any_source() {
+    let limits = TileLimits::default();
+    let zooms = ZoomRange::new(
+        Zoom::new(3, &limits).unwrap(),
+        Zoom::new(5, &limits).unwrap(),
+    )
+    .unwrap();
+    let area = Bounds::new(
+        Longitude::new(5.0).unwrap(),
+        Latitude::new(47.0).unwrap(),
+        Longitude::new(15.0).unwrap(),
+        Latitude::new(55.0).unwrap(),
+    )
+    .unwrap();
+    let region = OfflineRegion::new(
+        RegionId::new(ObjectId([7; 16])),
+        RegionName::new("Germany").unwrap(),
+        area,
+        zooms,
+        SourceName::fixed("source.demo"),
+    );
+    let estimate = region.plan();
+    assert_eq!(estimate.per_zoom().len(), 3);
+}

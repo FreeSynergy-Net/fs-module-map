@@ -1,0 +1,51 @@
+//! `fs-map-module`: what the module `map` knows about what a person has decided about looking at a map: the saved `Map`
+//! (a start view, ordered layers, a style by name, who may see it) and the `OfflineRegion` (the wish for an offline package
+//! and its state). It holds no place, no tile byte, no source and no drawing; it never fetches anything.
+//!
+//! Interface commit (slice MP-1a): the names, the traits and the records; the bodies that carry a rule are `todo!()` until the
+//! traits are reviewed.
+//!
+//! Pattern: Facade - this file only declares modules and re-exports.
+
+#![deny(missing_docs)]
+#![warn(clippy::pedantic)]
+// interface commit, bodies follow in MP-1b
+#![allow(clippy::todo, reason = "interface commit, bodies follow in MP-1b")]
+
+mod estimate;
+mod fields;
+mod layer;
+mod layer_kinds;
+mod layer_ref;
+mod map;
+mod map_name;
+mod name_form;
+mod names;
+mod offline_region;
+mod places_layer;
+mod progress;
+mod refusal;
+mod region_state;
+mod start_view;
+mod states;
+mod tiles_layer;
+
+pub use estimate::Estimate;
+pub use fields::{FieldName, FieldValue, LayerRecord};
+pub use layer::Layer;
+pub use layer_kinds::{LayerKinds, LayerReader};
+pub use layer_ref::{LayerRef, Visibility};
+pub use map::Map;
+pub use map_name::{MAP_NAME_MAX, MapName};
+pub use names::{
+    GroupName, LayerId, LayerKind, PackageName, PlaceKindName, RegionId, SharingProfile,
+    SourceName, StateName, StyleName,
+};
+pub use offline_region::OfflineRegion;
+pub use places_layer::{PlacesLayer, PlacesLayerReader, PlacesQuery};
+pub use progress::Progress;
+pub use refusal::{MapCode, Refusal, Verdict};
+pub use region_state::{Next, RegionState};
+pub use start_view::StartView;
+pub use states::{Cancelled, Downloading, Failed, Planned, Ready};
+pub use tiles_layer::{TilesLayer, TilesLayerReader};
