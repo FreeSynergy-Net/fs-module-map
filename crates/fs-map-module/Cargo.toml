@@ -9,7 +9,7 @@ license.workspace = true
 rust-version.workspace = true
 publish = ["freesynergy"]
 # The contract test reads catalog/ and texts/ at the repo root, outside the crate; it stays in the repo and is not packed.
-exclude = ["tests/catalog.rs"]
+exclude = ["tests/catalog.rs", "tests/texts.rs"]
 
 [lib]
 name = "fs_map_module"
