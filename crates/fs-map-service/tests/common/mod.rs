@@ -73,7 +73,7 @@ pub async fn serve_files(
         LayerKinds::standard(),
         limits.maps,
     );
-    let regions = ObjectRegions::new(store, by, StateKinds::standard(), limits.regions.record);
+    let regions = ObjectRegions::new(store, by, StateKinds::standard(), limits.regions.record());
     let core = MapCore::new(
         maps,
         Box::new(regions),
@@ -273,4 +273,25 @@ macro_rules! connected_files {
             })
             .await;
     }};
+}
+
+pub const SHA: &str = "0101010101010101010101010101010101010101010101010101010101010101";
+
+pub fn file_args<'a>(id: &'a str, sha: &'a str) -> Vec<(&'a str, &'a str)> {
+    vec![
+        ("id", id),
+        ("file.iri", "https://example.org/files/1"),
+        ("file.sha256", sha),
+        ("file.media-type", "application/vnd.pmtiles"),
+        ("bytes", "4096"),
+    ]
+}
+
+pub fn the_file() -> fs_kernel_types::FileRef {
+    fs_map_module::file_ref_of(
+        "https://example.org/files/1",
+        SHA,
+        "application/vnd.pmtiles",
+    )
+    .unwrap()
 }

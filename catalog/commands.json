@@ -749,7 +749,7 @@
       "help": {
         "topic": "region-remove",
         "text": {
-          "en": "Remove a region record that is not downloading. The revision you saw is required in expect.",
+          "en": "Remove a region record that is not downloading. The revision you saw is required in expect. Only the record goes: the host is not told yet, so it keeps its file (card).",
           "de": "Entfernt einen Gebietseintrag, der nicht gerade laedt. Die Fassung, die du sahst, ist Pflicht in expect."
         }
       }
@@ -857,8 +857,8 @@
       "help": {
         "topic": "region-finished",
         "text": {
-          "en": "The host tells that the download is complete and kept as a file. The file must exist and be yours, else the answer is no-such-file. Told again with the same file it answers the same; another file is refused.",
-          "de": "Der Host meldet, dass das Laden fertig ist und als Datei gehalten wird. Die Datei muss es geben und dir gehoeren, sonst ist die Antwort no-such-file. Nochmal mit derselben Datei gemeldet antwortet es gleich; eine andere Datei wird abgelehnt."
+          "en": "The host tells that the download is complete and kept as a file. The file must exist and be yours, else the answer is no-such-file. Told again with the same file it answers the same; another file is refused. A size the files store knows must equal the reported bytes, else file-differs and nothing changes.",
+          "de": "Der Host meldet, dass das Laden fertig ist und als Datei gehalten wird. Die Datei muss es geben und dir gehoeren, sonst ist die Antwort no-such-file. Nochmal mit derselben Datei gemeldet antwortet es gleich; eine andere Datei wird abgelehnt. Eine Groesse, die der Dateispeicher kennt, muss den gemeldeten Bytes gleichen, sonst file-differs und nichts aendert sich."
         }
       }
     },

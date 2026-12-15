@@ -9,13 +9,13 @@ use fs_tiles::ByteSize;
 
 use crate::StoreProblem;
 
-/// Pattern: Value Object - what the files store knows about a kept file: its owner and its size.
+/// Pattern: Value Object - what the files store knows about a kept file: its owner and, when it knows, its size.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct FileStat {
     /// Whose file it is.
     pub owner: PersonRef,
-    /// Its size.
-    pub bytes: ByteSize,
+    /// Its size; `None` when the files store does not know it (then a reported size is accepted).
+    pub bytes: Option<ByteSize>,
 }
 
 /// Pattern: Port - the one question of the module to the files store.

@@ -96,31 +96,69 @@ impl RegionLimit {
     }
 }
 
-/// The default cap of regions of one person (a default as data).
-const DEFAULT_REGIONS: usize = 100;
-/// The default cap of tiles of one region (the figure of the cut; the host's `RegionDownload` has the last word).
-const DEFAULT_REGION_TILES: u64 = 200_000;
+/// The floor of regions of one person, in code: a profile may hand in fewer, never more (a security floor).
+const REGIONS_FLOOR: usize = 100;
+/// The floor of tiles of one region, in code (the figure of the cut; the host's `RegionDownload` has the last word).
+const REGION_TILES_FLOOR: u64 = 200_000;
+/// The default size of a stored region record, in bytes (data; the service passes the profile's value).
+const DEFAULT_REGION_RECORD_BYTES: usize = 1 << 16;
 
-/// Pattern: Parameter Object (data with a default) - what a person may set about offline regions: how many, how big (in tiles)
-/// and how big a stored record. Nothing picks its own limits: the composition root hands them in.
+/// Pattern: Parameter Object (data with a floor) - what a person may set about offline regions: how many, how big (in tiles)
+/// and how big a stored record. The VALUES are handed in as data by the composition root; the caps of regions and tiles are also
+/// floors in code: a handed-in value above the floor is clamped to it, so a profile can be stricter, never wider. Nothing picks
+/// its own limits.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct RegionLimits {
-    /// The most regions of one person.
-    pub regions: RegionLimit,
-    /// The most tiles of one region (a floor of sanity; terms and the real count rule are the host's).
-    pub tiles: fs_tiles::TileCount,
-    /// The biggest stored record of one region.
-    pub record: RecordLimit,
+    regions: RegionLimit,
+    tiles: fs_tiles::TileCount,
+    record: RecordLimit,
 }
 
 impl RegionLimits {
-    /// The shipped defaults.
+    /// The shipped defaults: the floors themselves.
     #[must_use]
     pub const fn standard() -> Self {
         Self {
-            regions: RegionLimit::new(DEFAULT_REGIONS),
-            tiles: fs_tiles::TileCount::new(DEFAULT_REGION_TILES),
-            record: RecordLimit::new(1 << 16),
+            regions: RegionLimit::new(REGIONS_FLOOR),
+            tiles: fs_tiles::TileCount::new(REGION_TILES_FLOOR),
+            record: RecordLimit::new(DEFAULT_REGION_RECORD_BYTES),
         }
+    }
+
+    /// Limits of `regions` regions, `tiles` tiles a region and `record` bytes a record, from a profile. A value wider than the
+    /// floor in code is clamped to the floor.
+    #[must_use]
+    pub const fn new(regions: usize, tiles: u64, record: RecordLimit) -> Self {
+        Self {
+            regions: RegionLimit::new(if regions > REGIONS_FLOOR {
+                REGIONS_FLOOR
+            } else {
+                regions
+            }),
+            tiles: fs_tiles::TileCount::new(if tiles > REGION_TILES_FLOOR {
+                REGION_TILES_FLOOR
+            } else {
+                tiles
+            }),
+            record,
+        }
+    }
+
+    /// The most regions of one person.
+    #[must_use]
+    pub const fn regions(&self) -> RegionLimit {
+        self.regions
+    }
+
+    /// The most tiles of one region.
+    #[must_use]
+    pub const fn tiles(&self) -> fs_tiles::TileCount {
+        self.tiles
+    }
+
+    /// The biggest stored record of one region.
+    #[must_use]
+    pub const fn record(&self) -> RecordLimit {
+        self.record
     }
 }

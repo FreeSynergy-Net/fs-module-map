@@ -27,7 +27,8 @@ Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); s
 - [ ] A service-account actor for a background executor: today the host-told commands (`region.progress`, `region.finished`, `region.failed`) are accepted from the owner's own seat only, through the owner rules.
 - [ ] The real adapter of the files seam `StatByRef` (a mirror of `stat_by_ref` to be added to fs-kernel-storage); until then the composition root uses `NoFiles`, so no region can be finished. Delete the mirror when it lands.
 - [ ] `ObjectRegions` filters by owner in memory like `ObjectMaps`: the owner query in fs-objects serves both.
+- [ ] `region.remove` deletes only the record: tell the host through the change feed so it can drop its PMTiles file (card here: emit the change; card at the host side: act on it).
 - [ ] A form (rows and single record) for the offline regions; today they are reached by the commands `region.list` and `region.get`.
-- [ ] The tile cap of one region (`RegionLimits.tiles`) is a floor of sanity; the real count rule and the terms are the host's `RegionDownload`. Read it from the settings profile with the other limits.
+- [ ] The tile cap of one region (`RegionLimits::tiles()`) is a floor in code (a profile may be stricter, never wider; `RegionLimits::new` clamps); the real count rule and the terms are the host's `RegionDownload`. Read it from the settings profile with the other limits.
 
 Prepared with the help of an AI assistant (Claude).

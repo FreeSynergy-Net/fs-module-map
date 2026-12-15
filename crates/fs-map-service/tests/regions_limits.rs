@@ -47,8 +47,7 @@ async fn a_bad_region_is_refused_and_the_limits_are_the_ones_told() {
     });
     let dir = tempfile::Builder::new().prefix("fs").tempdir().unwrap();
     let mut limits = Limits::standard();
-    limits.regions.regions = fs_map_module::RegionLimit::new(1);
-    limits.regions.tiles = fs_tiles::TileCount::new(1);
+    limits.regions = fs_map_module::RegionLimits::new(1, 1, limits.regions.record());
     LocalSet::new()
         .run_until(async {
             let (socket, _stop) = serve_with(dir.path(), me(), OsUserIsPerson, limits).await;
@@ -64,7 +63,7 @@ async fn a_bad_region_is_refused_and_the_limits_are_the_ones_told() {
         .await;
     let dir = tempfile::Builder::new().prefix("fs").tempdir().unwrap();
     let mut limits = Limits::standard();
-    limits.regions.regions = fs_map_module::RegionLimit::new(1);
+    limits.regions = fs_map_module::RegionLimits::new(1, 200_000, limits.regions.record());
     LocalSet::new()
         .run_until(async {
             let (socket, _stop) = serve_with(dir.path(), me(), OsUserIsPerson, limits).await;
