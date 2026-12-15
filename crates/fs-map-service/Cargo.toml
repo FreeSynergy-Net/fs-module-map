@@ -1,0 +1,48 @@
+[package]
+name = "fs-map-service"
+description = "The map module as a service of FreeSynergy: one process per person, serving the form source of the module map (list, open, create and change saved maps and their layers)"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[lib]
+name = "fs_map_service"
+
+[[bin]]
+name = "fs-map-service"
+path = "src/main.rs"
+
+[dependencies]
+fs-map-module = { path = "../fs-map-module", version = "0.0.1", registry = "freesynergy" }
+fs-map-store = { path = "../fs-map-store", version = "0.0.1", registry = "freesynergy" }
+# The contract of the module (renamed R-2: fs-interfaces -> fs-kernel-interfaces, fs-module -> fs-kernel-module).
+fs-kernel-interfaces = { version = "0.7.0", registry = "freesynergy" }
+fs-kernel-module = { version = "0.7.0", registry = "freesynergy" }
+# The door (`Guarded`), the owner-only rights and how every module service starts.
+fs-rpc = { version = "0.6.7", registry = "freesynergy" }
+fs-kernel-rights = { version = "0.6.0", registry = "freesynergy" }
+fs-kernel-service-shell = { version = "0.6.7", registry = "freesynergy" }
+# The owner is the person "me" of the module person, asked from its service and never made up.
+fs-person-service = { version = "0.7.0", registry = "freesynergy", default-features = false, features = ["client"] }
+fs-types = { version = "0.1", registry = "freesynergy", features = ["v7"] }
+fs-kernel-decision = { version = "0.7.0", registry = "freesynergy" }
+fs-interfaces = { version = "0.7.0", registry = "freesynergy" }
+fs-tiles = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-tiles", rev = "266a4ef52fe8098feca6efd1804510302433b11e" }
+fs-objects = { version = "0.2", registry = "freesynergy" }
+capnp = "0.27"
+capnp-rpc = "0.27"
+serde_json = "1"
+tokio = { version = "1", features = ["rt"] }
+
+[dev-dependencies]
+fs-map-module = { path = "../fs-map-module", version = "0.0.1", registry = "freesynergy", features = ["conformance"] }
+fs-objects = { version = "0.2", registry = "freesynergy", features = ["testing"] }
+tokio = { version = "1", features = ["rt", "net", "sync", "macros"] }
+tempfile = "3"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

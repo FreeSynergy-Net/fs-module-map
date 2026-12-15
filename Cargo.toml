@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-map-module", "crates/fs-map-store"]
+members = ["crates/fs-map-module", "crates/fs-map-store", "crates/fs-map-service"]
 
 [workspace.package]
 version = "0.0.1"
@@ -23,6 +23,10 @@ fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces
 fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
 fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
 fs-kernel-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
+fs-kernel-module = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
+fs-kernel-actor-kinds = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
+fs-kernel-fixture-kit = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
+fs-kernel-person-directory = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
 fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
 # The rpc head next/0.7.0 (af3f8d47): the door (`Guarded`), the owner-only rights, the shell every module service starts with.
 fs-kernel-rights = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "af3f8d47f6cfb087890eefe7cd20cfec7883f70e" }

@@ -70,6 +70,26 @@ impl Map {
         self
     }
 
+    /// Gives the map another name.
+    pub fn rename(&mut self, name: MapName) {
+        self.name = name;
+    }
+
+    /// Opens the map at another view.
+    pub const fn restart(&mut self, start: StartView) {
+        self.start = start;
+    }
+
+    /// Draws the map in another style (by name).
+    pub fn restyle(&mut self, style: StyleName) {
+        self.style = style;
+    }
+
+    /// Names another sharing profile (data; this module never evaluates it).
+    pub fn reshare(&mut self, sharing: ProfileRef) {
+        self.sharing = sharing;
+    }
+
     /// The name.
     #[must_use]
     pub const fn name(&self) -> &MapName {

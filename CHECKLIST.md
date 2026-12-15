@@ -7,7 +7,7 @@ Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); s
 - [ ] MP-1c: the store over the object model (fs-objects) [done, 15.12.2026: crate `fs-map-store`], the catalog [done, 15.12.2026: `catalog/commands.json`, `catalog/forms.json`, texts en/de; `types.bin` still open]. Full review before a tag (rights, audience, privacy).
 - [ ] A bounded query by owner in the object model: the store reads all maps of the type and filters by owner in memory; ask for an owner filter in fs-objects.
 - [ ] The record and layer limits come from the settings profile store; until it is usable the shipped defaults (10 000 layers, 1 MiB) are handed in by the composition root.
-- [ ] MP-1d: the service on the module kit (`ServiceStart`, `OwnerOnly`, `type_registry()`). Full review before a tag.
+- [ ] MP-1d: the service on the module kit [done in the crate `fs-map-service`, 15.12.2026: the module core behind `Guarded`, `OwnerOnly`, the shell start, the composition root; still open: `type_registry()` and `types.bin`, packaging]. Full review before a tag.
 - [ ] MP-2: `PlacesLayer` as a stored query only (kind, group, area); the viewer resolves it with the viewer's own rights, this module never asks the place module.
 - [ ] MP-3: `OfflineRegion` with its states; `plan` counts tiles only (no source, no request); progress arrives as the module's own commands (`region.progress`, `region.finished`). Module review.
 - [ ] MP-6: import and export of OWS Context (OGC 14-055). The import is untrusted foreign JSON: size, layer count and depth limits come from data; a source named in it is only a name the person must enable. One Opus line.
