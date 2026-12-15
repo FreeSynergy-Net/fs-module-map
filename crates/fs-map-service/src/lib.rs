@@ -20,6 +20,7 @@ mod core;
 mod errors;
 mod forms;
 mod limits;
+mod region_args;
 mod region_commands;
 mod revision;
 mod rows;

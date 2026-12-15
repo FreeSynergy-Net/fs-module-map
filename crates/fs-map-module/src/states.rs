@@ -3,17 +3,16 @@
 //! Pattern: State - five objects behind `RegionState`; each one says what it allows. The set can grow (a paused state) without
 //! touching the others.
 
-use fs_tiles::{ByteSize, TileCode, TileCount};
+use fs_tiles::{ByteSize, TileCount};
 
 use fs_kernel_types::FileRef;
 
 use fs_kernel_decision::Ruling;
-use fs_kernel_types::coded::ErrorCode as _;
 
 use crate::state_kinds::{file_fields, number_field};
+use crate::{Cancelled, Failed};
 use crate::{
-    FieldName, FieldValue, MapCode, Progress, Refusal, RegionState, StateName, StateRecord,
-    Verdict, region_state::Next,
+    MapCode, Progress, Refusal, RegionState, StateName, StateRecord, Verdict, region_state::Next,
 };
 
 macro_rules! state_name {
@@ -25,8 +24,6 @@ macro_rules! state_name {
 state_name!(PLANNED, "region.planned");
 state_name!(DOWNLOADING, "region.downloading");
 state_name!(READY, "region.ready");
-state_name!(FAILED, "region.failed");
-state_name!(CANCELLED, "region.cancelled");
 
 /// Pattern: State - the order is written down; nothing has run. It is started by the wish (`start`), never by a host report.
 #[derive(Clone, Copy, Debug)]
@@ -86,49 +83,23 @@ impl Ready {
     }
 }
 
-/// Pattern: State - the host said no or broke; it holds the code as told (terms, too many tiles ...). The module repeats no
-/// terms, zoom or count rule.
-#[derive(Clone, Copy, Debug)]
-pub struct Failed {
-    code: TileCode,
-}
-
-impl Failed {
-    /// Failed with `code`.
-    #[must_use]
-    pub const fn new(code: TileCode) -> Self {
-        Self { code }
-    }
-
-    /// What went wrong.
-    #[must_use]
-    pub const fn code(&self) -> TileCode {
-        self.code
-    }
-}
-
-/// Pattern: State - stopped on request, or a download that ended with the host (`Downloading` becomes this at the next start).
-/// It can be run again (`retry`); it takes no report of the host.
-#[derive(Clone, Copy, Debug)]
-pub struct Cancelled;
-
 /// The refusal "this state does not allow that".
-fn forbids() -> Refusal {
+pub(crate) fn forbids() -> Refusal {
     Refusal::new(MapCode::StateForbids)
 }
 
 /// The refusal "this report does not fit this state".
-fn unfit() -> Refusal {
+pub(crate) fn unfit() -> Refusal {
     Refusal::new(MapCode::Unfit)
 }
 
 /// The next state, as the yes of a ruling.
-fn becomes(state: impl RegionState + 'static) -> Next {
+pub(crate) fn becomes(state: impl RegionState + 'static) -> Next {
     Ruling::Yes(Box::new(state))
 }
 
 /// What a state that no host report can move says to the report: it does not fit.
-fn closed(progress: &Progress) -> Next {
+pub(crate) fn closed(progress: &Progress) -> Next {
     // A closed set of three reports; the state decides nothing by it, so one place says no.
     let _ = progress;
     Ruling::No(unfit())
@@ -252,76 +223,5 @@ impl RegionState for Ready {
             Progress::Finished { .. } => Ruling::No(Refusal::new(MapCode::FileDiffers)),
             _ => closed(progress),
         }
-    }
-}
-
-impl RegionState for Failed {
-    fn name(&self) -> StateName {
-        FAILED
-    }
-
-    fn to_as2(&self) -> StateRecord {
-        StateRecord::new(FAILED).with(
-            FieldName::fixed("code"),
-            FieldValue::Text(self.code.as_str().to_owned()),
-        )
-    }
-
-    fn cancel(&self) -> Next {
-        Ruling::No(forbids())
-    }
-
-    fn start(&self) -> Next {
-        Ruling::No(forbids())
-    }
-
-    /// The order is run again from the start (no resume).
-    fn retry(&self) -> Next {
-        becomes(Planned)
-    }
-
-    fn remove(&self) -> Verdict {
-        Ruling::Yes(())
-    }
-
-    /// A repeated `failed` with the SAME code answers the same; everything else does not fit: a failed region is final until
-    /// it is retried.
-    fn told(&self, progress: &Progress) -> Next {
-        match progress {
-            Progress::Failed { code } if *code == self.code => becomes(*self),
-            _ => closed(progress),
-        }
-    }
-}
-
-impl RegionState for Cancelled {
-    fn name(&self) -> StateName {
-        CANCELLED
-    }
-
-    fn to_as2(&self) -> StateRecord {
-        StateRecord::new(CANCELLED)
-    }
-
-    fn cancel(&self) -> Next {
-        Ruling::No(forbids())
-    }
-
-    fn start(&self) -> Next {
-        Ruling::No(forbids())
-    }
-
-    /// A cancel is not a delete: the order can be run again from the start (no resume).
-    fn retry(&self) -> Next {
-        becomes(Planned)
-    }
-
-    /// The only thing left to do with a cancelled region.
-    fn remove(&self) -> Verdict {
-        Ruling::Yes(())
-    }
-
-    fn told(&self, progress: &Progress) -> Next {
-        closed(progress)
     }
 }

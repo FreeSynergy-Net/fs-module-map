@@ -47,6 +47,7 @@ mod state_kinds;
 mod state_kit;
 mod state_record;
 mod states;
+mod states_end;
 mod store;
 #[cfg(feature = "conformance")]
 pub mod store_kit;
@@ -76,6 +77,7 @@ pub use start_view::StartView;
 pub use stat_by_ref::{FileStat, NoFiles, StatByRef};
 pub use state_kinds::{StateKinds, StateReader, file_ref_of, tile_code_named};
 pub use state_record::StateRecord;
-pub use states::{Cancelled, Downloading, Failed, Planned, Ready};
+pub use states::{Downloading, Planned, Ready};
+pub use states_end::{Cancelled, Failed};
 pub use store::{MapPage, Maps, PageRequest, StoredMap};
 pub use tiles_layer::{TilesLayer, TilesLayerReader};
