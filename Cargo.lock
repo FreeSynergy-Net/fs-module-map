@@ -880,6 +880,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-map-ows"
+version = "0.0.1"
+dependencies = [
+ "fs-interfaces",
+ "fs-kernel-decision",
+ "fs-kernel-types",
+ "fs-map-module",
+ "fs-tiles",
+ "serde_json",
+]
+
+[[package]]
 name = "fs-map-service"
 version = "0.0.1"
 dependencies = [
