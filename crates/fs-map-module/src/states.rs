@@ -7,7 +7,9 @@ use fs_tiles::{ByteSize, TileCode, TileCount};
 
 use fs_kernel_types::FileRef;
 
-use crate::{Progress, RegionState, StateName, Verdict, region_state::Next};
+use fs_kernel_decision::Ruling;
+
+use crate::{MapCode, Progress, Refusal, RegionState, StateName, Verdict, region_state::Next};
 
 macro_rules! state_name {
     ($const:ident, $word:literal) => {
@@ -21,7 +23,7 @@ state_name!(READY, "region.ready");
 state_name!(FAILED, "region.failed");
 state_name!(CANCELLED, "region.cancelled");
 
-/// Pattern: State - the order is written down; nothing has run.
+/// Pattern: State - the order is written down; nothing has run. It is started by the wish (`start`), never by a host report.
 #[derive(Clone, Copy, Debug)]
 pub struct Planned;
 
@@ -104,35 +106,179 @@ impl Failed {
 #[derive(Clone, Copy, Debug)]
 pub struct Cancelled;
 
-/// One impl per state keeps the bodies of the trait in the file of the rules: the bodies follow in MP-3.
-macro_rules! todo_state {
-    ($state:ty, $name:ident) => {
-        impl RegionState for $state {
-            fn name(&self) -> StateName {
-                $name
-            }
-
-            fn cancel(&self) -> Next {
-                todo!("MP-3")
-            }
-
-            fn retry(&self) -> Next {
-                todo!("MP-3")
-            }
-
-            fn remove(&self) -> Verdict {
-                todo!("MP-3")
-            }
-
-            fn told(&self, _progress: &Progress) -> Next {
-                todo!("MP-3")
-            }
-        }
-    };
+/// The refusal "this state does not allow that".
+fn forbids() -> Refusal {
+    Refusal::new(MapCode::StateForbids)
 }
 
-todo_state!(Planned, PLANNED);
-todo_state!(Downloading, DOWNLOADING);
-todo_state!(Ready, READY);
-todo_state!(Failed, FAILED);
-todo_state!(Cancelled, CANCELLED);
+/// The refusal "this report does not fit this state".
+fn unfit() -> Refusal {
+    Refusal::new(MapCode::Unfit)
+}
+
+/// The next state, as the yes of a ruling.
+fn becomes(state: impl RegionState + 'static) -> Next {
+    Ruling::Yes(Box::new(state))
+}
+
+/// What a state that no host report can move says to the report: it does not fit.
+fn closed(progress: &Progress) -> Next {
+    // A closed set of three reports; the state decides nothing by it, so one place says no.
+    let _ = progress;
+    Ruling::No(unfit())
+}
+
+impl RegionState for Planned {
+    fn name(&self) -> StateName {
+        PLANNED
+    }
+
+    fn cancel(&self) -> Next {
+        becomes(Cancelled)
+    }
+
+    fn retry(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    fn remove(&self) -> Verdict {
+        Ruling::Yes(())
+    }
+
+    /// A host report before the order was started does not fit: progress, a finished package and a failure are only told
+    /// while the region is `Downloading`.
+    fn told(&self, progress: &Progress) -> Next {
+        closed(progress)
+    }
+
+    /// The order is recorded as started: the host may run it and tell the state.
+    fn start(&self) -> Next {
+        becomes(Downloading::new(TileCount::new(0), ByteSize::new(0)))
+    }
+}
+
+impl RegionState for Downloading {
+    fn name(&self) -> StateName {
+        DOWNLOADING
+    }
+
+    fn start(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    fn cancel(&self) -> Next {
+        becomes(Cancelled)
+    }
+
+    fn retry(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    /// A running download is cancelled first; the record is not deleted under it.
+    fn remove(&self) -> Verdict {
+        Ruling::No(forbids())
+    }
+
+    /// More tiles (never fewer than before), done (`Ready`, with the kept file) or broken (`Failed`, with the code as told).
+    fn told(&self, progress: &Progress) -> Next {
+        match progress {
+            Progress::Advanced { tiles, bytes } if *tiles >= self.tiles => {
+                becomes(Downloading::new(*tiles, *bytes))
+            }
+            Progress::Finished { file, bytes } => becomes(Ready::new(file.clone(), *bytes)),
+            Progress::Failed { code } => becomes(Failed::new(*code)),
+            _ => closed(progress),
+        }
+    }
+}
+
+impl RegionState for Ready {
+    fn name(&self) -> StateName {
+        READY
+    }
+
+    fn cancel(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    fn start(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    fn retry(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    fn remove(&self) -> Verdict {
+        Ruling::Yes(())
+    }
+
+    /// A repeated `finished` with the SAME file answers the same (yes, nothing changes); another file is refused
+    /// (`file-differs`). Everything else does not fit: a ready region is final.
+    fn told(&self, progress: &Progress) -> Next {
+        match progress {
+            Progress::Finished { file, .. } if *file == self.file => becomes(self.clone()),
+            Progress::Finished { .. } => Ruling::No(Refusal::new(MapCode::FileDiffers)),
+            _ => closed(progress),
+        }
+    }
+}
+
+impl RegionState for Failed {
+    fn name(&self) -> StateName {
+        FAILED
+    }
+
+    fn cancel(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    fn start(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    /// The order is run again from the start (no resume).
+    fn retry(&self) -> Next {
+        becomes(Planned)
+    }
+
+    fn remove(&self) -> Verdict {
+        Ruling::Yes(())
+    }
+
+    /// A repeated `failed` with the SAME code answers the same; everything else does not fit: a failed region is final until
+    /// it is retried.
+    fn told(&self, progress: &Progress) -> Next {
+        match progress {
+            Progress::Failed { code } if *code == self.code => becomes(*self),
+            _ => closed(progress),
+        }
+    }
+}
+
+impl RegionState for Cancelled {
+    fn name(&self) -> StateName {
+        CANCELLED
+    }
+
+    fn cancel(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    fn start(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    fn retry(&self) -> Next {
+        Ruling::No(forbids())
+    }
+
+    /// The only thing left to do with a cancelled region.
+    fn remove(&self) -> Verdict {
+        Ruling::Yes(())
+    }
+
+    fn told(&self, progress: &Progress) -> Next {
+        closed(progress)
+    }
+}

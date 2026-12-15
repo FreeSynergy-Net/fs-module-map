@@ -88,3 +88,35 @@ fn a_plan_counts_without_any_source() {
     let estimate = region.plan();
     assert_eq!(estimate.per_zoom().len(), 3);
 }
+
+#[test]
+fn a_region_walks_planned_downloading_ready_and_only_removal_is_left_of_a_cancelled_one() {
+    use fs_kernel_decision::Ruling;
+    let limits = TileLimits::default();
+    let zooms = ZoomRange::new(
+        Zoom::new(3, &limits).unwrap(),
+        Zoom::new(4, &limits).unwrap(),
+    )
+    .unwrap();
+    let area = Bounds::new(
+        Longitude::new(5.0).unwrap(),
+        Latitude::new(47.0).unwrap(),
+        Longitude::new(15.0).unwrap(),
+        Latitude::new(55.0).unwrap(),
+    )
+    .unwrap();
+    let mut region = OfflineRegion::new(
+        RegionId::new(ObjectId([7; 16])),
+        RegionName::new("Walk").unwrap(),
+        area,
+        zooms,
+        SourceName::fixed("source.demo"),
+    );
+    assert_eq!(region.state().name().to_string(), "region.planned");
+    assert_eq!(region.start(), Ruling::Yes(()));
+    assert_eq!(region.state().name().to_string(), "region.downloading");
+    assert_eq!(region.cancel(), Ruling::Yes(()));
+    assert_eq!(region.state().name().to_string(), "region.cancelled");
+    assert!(matches!(region.retry(), Ruling::No(_)));
+    assert_eq!(region.remove(), Ruling::Yes(()));
+}
