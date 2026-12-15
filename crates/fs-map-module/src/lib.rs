@@ -74,7 +74,7 @@ pub use refusal::{MapCode, Refusal, Verdict};
 pub use region_state::{Next, RegionState};
 pub use region_store::{RegionPage, Regions, StoredRegion};
 pub use start_view::StartView;
-pub use stat_by_ref::{FileStat, NoFiles, StatByRef};
+pub use stat_by_ref::{NoFiles, NotFound, StatByRef};
 pub use state_kinds::{StateKinds, StateReader, file_ref_of, tile_code_named};
 pub use state_record::StateRecord;
 pub use states::{Downloading, Planned, Ready};

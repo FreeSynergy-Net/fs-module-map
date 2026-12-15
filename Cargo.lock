@@ -815,6 +815,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-kernel-storage"
+version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=41db408e804c9748067e6909256e42f0082677dd#41db408e804c9748067e6909256e42f0082677dd"
+dependencies = [
+ "async-trait",
+ "fs-types",
+]
+
+[[package]]
 name = "fs-kernel-types"
 version = "0.1.13"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -863,6 +872,7 @@ dependencies = [
  "fs-kernel-decision",
  "fs-kernel-interfaces",
  "fs-kernel-registry",
+ "fs-kernel-storage",
  "fs-kernel-types",
  "fs-tiles",
  "serde_json",

@@ -228,18 +228,18 @@ impl<D: Maps + 'static> MapCore<D> {
         // The region first: another person's region and an unknown id answer alike, before anything is asked of the files.
         self.stored_region(&id).await?;
         // The file must be there and be the owner's; "not there" and "not yours" are one answer.
-        let stat = self
+        let entry = self
             .files
             .stat_by_ref(&file)
             .await
-            .map_err(|e| refusal_of(&e))?;
-        let Some(stat) = stat.filter(|s| s.owner == self.owner) else {
-            return Err(refusal_of_map(fs_map_module::Refusal::new(
-                MapCode::NoSuchFile,
-            )));
-        };
+            .ok()
+            .filter(|entry| entry.owner == self.owner)
+            .ok_or_else(|| refusal_of_map(fs_map_module::Refusal::new(MapCode::NoSuchFile)))?;
         // A size the files store knows must be the size the host reported; an unknown size is accepted. Nothing changes.
-        if stat.bytes.is_some_and(|known| known != bytes) {
+        if entry
+            .size
+            .is_some_and(|known| ByteSize::new(known) != bytes)
+        {
             return Err(refusal_of_map(fs_map_module::Refusal::new(
                 MapCode::FileDiffers,
             )));
