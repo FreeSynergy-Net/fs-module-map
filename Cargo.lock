@@ -885,6 +885,7 @@ version = "0.0.1"
 dependencies = [
  "capnp",
  "capnp-rpc",
+ "fs-geo",
  "fs-interfaces",
  "fs-kernel-decision",
  "fs-kernel-interfaces",
