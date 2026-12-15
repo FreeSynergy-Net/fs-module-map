@@ -8,7 +8,9 @@ use fs_kernel_decision::Ruling;
 use fs_tiles::{Coverage, RegionName, ZoomRange};
 
 use crate::region_state::Next;
-use crate::{Estimate, Planned, Progress, RegionId, RegionState, SourceName, Verdict};
+use crate::{
+    Estimate, MapCode, Planned, Progress, Refusal, RegionId, RegionState, SourceName, Verdict,
+};
 
 /// Pattern: Aggregate - one offline region order: id, name, area, zoom range, the source by name and the state object.
 #[derive(Debug)]
@@ -89,6 +91,13 @@ impl OfflineRegion {
     /// The host's report: the state decides what it becomes; yes when the region moved on, no (`unfit`) when the report does
     /// not fit the state.
     pub fn told(&mut self, progress: &Progress) -> Verdict {
+        // The plan is the region's own (area and zooms): a report of more tiles than the plan holds is refused before the state
+        // is told. Terms and limits are the host's `RegionDownload`; only this count is repeated, from `plan()`, never asked of a source.
+        if let Progress::Advanced { tiles, .. } = progress
+            && *tiles > self.plan().tiles()
+        {
+            return Ruling::No(Refusal::new(MapCode::Unfit));
+        }
         let next = self.state.told(progress);
         self.moved(next)
     }

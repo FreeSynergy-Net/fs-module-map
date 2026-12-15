@@ -103,6 +103,7 @@ impl Failed {
 }
 
 /// Pattern: State - stopped on request, or a download that ended with the host (`Downloading` becomes this at the next start).
+/// It can be run again (`retry`); it takes no report of the host.
 #[derive(Clone, Copy, Debug)]
 pub struct Cancelled;
 
@@ -179,10 +180,10 @@ impl RegionState for Downloading {
         Ruling::No(forbids())
     }
 
-    /// More tiles (never fewer than before), done (`Ready`, with the kept file) or broken (`Failed`, with the code as told).
+    /// More tiles and more bytes (never fewer than before; the region has already refused a count above its plan), done (`Ready`, with the kept file) or broken (`Failed`, with the code as told).
     fn told(&self, progress: &Progress) -> Next {
         match progress {
-            Progress::Advanced { tiles, bytes } if *tiles >= self.tiles => {
+            Progress::Advanced { tiles, bytes } if *tiles >= self.tiles && *bytes >= self.bytes => {
                 becomes(Downloading::new(*tiles, *bytes))
             }
             Progress::Finished { file, bytes } => becomes(Ready::new(file.clone(), *bytes)),
@@ -269,8 +270,9 @@ impl RegionState for Cancelled {
         Ruling::No(forbids())
     }
 
+    /// A cancel is not a delete: the order can be run again from the start (no resume).
     fn retry(&self) -> Next {
-        Ruling::No(forbids())
+        becomes(Planned)
     }
 
     /// The only thing left to do with a cancelled region.

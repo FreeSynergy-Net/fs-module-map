@@ -5,6 +5,7 @@ Version = tag.
 ## Unreleased
 
 - Slice MP-3a: the bodies of `OfflineRegion` (`start`, `told`, `cancel`, `retry`, `remove`) and the five state objects; the state decides what it allows and what it becomes (`RegionState::start` is new); the kit table of every state against every action; refusal codes `state-forbids` and `file-differs` with words en/de. Written with the help of Claude Sonnet 5.5 (Anthropic).
+- Review step K1: a cancelled region can be run again (`retry` -> planned, as a failed one); a report of tiles must not go back in tiles or bytes and not above the plan the region counts (`plan()`). Written with the help of Claude Sonnet 5.5 (Anthropic).
 - Pin step: `fs-kernel-types` 0.1.13 from the registry in all crates (the dev patch for kernel-types is gone; code path `fs_kernel_types`), `fs-objects` 0.3. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - Slice MP-1c (C3): the crate `fs-map-service` (`MapCore` behind `Guarded` with `OwnerOnly`, the seven commands, the forms rows and single-record, the start shell, `main.rs`), scenario tests over the socket. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - Slice MP-1c (C2): `catalog/commands.json` (map.list/get/create/update, layer.add/remove/move; no delete), `catalog/forms.json` (rows, single-record), the words en/de, a contract test. A places record also reads its edges from text. Written with the help of Claude Sonnet 5.5 (Anthropic).

@@ -188,7 +188,7 @@ fn sample_region(state: &str) -> crate::OfflineRegion {
         assert_eq!(region.told(progress), Ruling::Yes(()), "setting up {state}");
     };
     let advanced = crate::Progress::Advanced {
-        tiles: TileCount::new(5),
+        tiles: TileCount::new(2),
         bytes: ByteSize::new(50),
     };
     match state {
@@ -276,7 +276,7 @@ pub fn run_states() {
     use fs_tiles::{ByteSize, TileCode, TileCount};
     let adv = |n: u64| Progress::Advanced {
         tiles: TileCount::new(n),
-        bytes: ByteSize::new(n * 10),
+        bytes: ByteSize::new(n * 100),
     };
     let fin = |sha: u8| Progress::Finished {
         file: pmtiles(sha),
@@ -316,10 +316,42 @@ pub fn run_states() {
     );
     verify("region.downloading", "retry", forbid, |r| r.retry());
     verify("region.downloading", "remove", forbid, |r| r.remove());
-    verify("region.downloading", "advanced", Stays, |r| r.told(&adv(9)));
-    verify("region.downloading", "advanced backwards", unfit, |r| {
-        r.told(&adv(2))
-    });
+    verify("region.downloading", "advanced", Stays, |r| r.told(&adv(2)));
+    verify(
+        "region.downloading",
+        "advanced, tiles backwards",
+        unfit,
+        |r| r.told(&adv(1)),
+    );
+    verify(
+        "region.downloading",
+        "advanced, bytes backwards",
+        unfit,
+        |r| {
+            r.told(&Progress::Advanced {
+                tiles: TileCount::new(2),
+                bytes: ByteSize::new(1),
+            })
+        },
+    );
+    verify(
+        "region.downloading",
+        "advanced, above the plan",
+        unfit,
+        |r| {
+            let plan = r.plan().tiles().get();
+            r.told(&adv(plan + 1))
+        },
+    );
+    verify(
+        "region.downloading",
+        "advanced, exactly the plan",
+        Stays,
+        |r| {
+            let plan = r.plan().tiles().get();
+            r.told(&adv(plan))
+        },
+    );
     verify(
         "region.downloading",
         "finished",
@@ -337,7 +369,7 @@ pub fn run_states() {
     verify("region.ready", "cancel", forbid, |r| r.cancel());
     verify("region.ready", "retry", forbid, |r| r.retry());
     verify("region.ready", "remove", Stays, |r| r.remove());
-    verify("region.ready", "advanced", unfit, |r| r.told(&adv(9)));
+    verify("region.ready", "advanced", unfit, |r| r.told(&adv(1)));
     verify(
         "region.ready",
         "finished, the same file again",
@@ -360,7 +392,7 @@ pub fn run_states() {
         r.retry()
     });
     verify("region.failed", "remove", Stays, |r| r.remove());
-    verify("region.failed", "advanced", unfit, |r| r.told(&adv(9)));
+    verify("region.failed", "advanced", unfit, |r| r.told(&adv(1)));
     verify("region.failed", "finished", unfit, |r| r.told(&fin(1)));
     verify("region.failed", "failed, the same code again", Stays, |r| {
         r.told(&fail(TileCode::Policy))
@@ -369,10 +401,15 @@ pub fn run_states() {
         r.told(&fail(TileCode::Io))
     });
 
-    // Cancelled is final: only the removal of the record is left.
+    // Cancelled takes no report of the host; a cancel is not a delete, so it can be run again.
     verify("region.cancelled", "start", forbid, |r| r.start());
     verify("region.cancelled", "cancel", forbid, |r| r.cancel());
-    verify("region.cancelled", "retry", forbid, |r| r.retry());
+    verify(
+        "region.cancelled",
+        "retry",
+        Becomes("region.planned"),
+        |r| r.retry(),
+    );
     verify("region.cancelled", "remove", Stays, |r| r.remove());
     verify("region.cancelled", "advanced", unfit, |r| r.told(&adv(1)));
     verify("region.cancelled", "finished", unfit, |r| r.told(&fin(1)));

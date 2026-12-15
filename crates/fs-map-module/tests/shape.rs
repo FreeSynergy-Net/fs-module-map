@@ -90,7 +90,7 @@ fn a_plan_counts_without_any_source() {
 }
 
 #[test]
-fn a_region_walks_planned_downloading_ready_and_only_removal_is_left_of_a_cancelled_one() {
+fn a_region_walks_planned_downloading_cancelled_and_a_cancel_is_not_a_delete() {
     use fs_kernel_decision::Ruling;
     let limits = TileLimits::default();
     let zooms = ZoomRange::new(
@@ -117,6 +117,7 @@ fn a_region_walks_planned_downloading_ready_and_only_removal_is_left_of_a_cancel
     assert_eq!(region.state().name().to_string(), "region.downloading");
     assert_eq!(region.cancel(), Ruling::Yes(()));
     assert_eq!(region.state().name().to_string(), "region.cancelled");
-    assert!(matches!(region.retry(), Ruling::No(_)));
+    assert_eq!(region.retry(), Ruling::Yes(()));
+    assert_eq!(region.state().name().to_string(), "region.planned");
     assert_eq!(region.remove(), Ruling::Yes(()));
 }
