@@ -14,9 +14,12 @@
 
 mod estimate;
 mod fields;
+#[cfg(feature = "conformance")]
+pub mod kit;
 mod layer;
 mod layer_kinds;
 mod layer_ref;
+mod limit;
 mod map;
 mod map_name;
 mod name_form;
@@ -26,6 +29,7 @@ mod places_layer;
 mod progress;
 mod refusal;
 mod region_state;
+mod repeated;
 mod start_view;
 mod states;
 mod tiles_layer;
@@ -35,6 +39,7 @@ pub use fields::{FieldName, FieldValue, LayerRecord};
 pub use layer::Layer;
 pub use layer_kinds::{LayerKinds, LayerReader};
 pub use layer_ref::{LayerRef, Visibility};
+pub use limit::LayerLimit;
 pub use map::Map;
 pub use map_name::{MAP_NAME_MAX, MapName};
 pub use names::{LayerId, LayerKind, RegionId, StateName, StyleName};

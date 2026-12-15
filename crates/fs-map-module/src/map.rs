@@ -5,7 +5,11 @@
 
 use fs_interfaces::object::ProfileRef;
 
-use crate::{Layer, LayerId, LayerRef, MapName, StartView, StyleName, Verdict};
+use fs_kernel_decision::Ruling;
+
+use crate::{
+    Layer, LayerId, LayerLimit, LayerRef, MapCode, MapName, Refusal, StartView, StyleName, Verdict,
+};
 
 /// Pattern: Aggregate - what a person decided about looking at a map: the name, the starting view, the layers in drawing
 /// order (first = bottom), the style BY NAME and the sharing profile (who may see it).
@@ -16,6 +20,7 @@ pub struct Map {
     layers: Vec<LayerRef>,
     style: StyleName,
     sharing: ProfileRef,
+    limit: LayerLimit,
 }
 
 impl Map {
@@ -34,7 +39,15 @@ impl Map {
             layers: Vec::new(),
             style,
             sharing,
+            limit: LayerLimit::standard(),
         }
+    }
+
+    /// The same map under another layer limit (from the settings profile of the seat).
+    #[must_use]
+    pub const fn with_limit(mut self, limit: LayerLimit) -> Self {
+        self.limit = limit;
+        self
     }
 
     /// The name.
@@ -68,17 +81,47 @@ impl Map {
     }
 
     /// Puts `layer` on top under `id` when the layer says it may be here ([`Layer::check`]) and the id is free.
-    pub fn add_layer(&mut self, _id: LayerId, _layer: Box<dyn Layer>) -> Verdict {
-        todo!("MP-1b: free id, then layer.check(self), then push")
+    pub fn add_layer(&mut self, id: LayerId, layer: Box<dyn Layer>) -> Verdict {
+        if self.position(id).is_some() {
+            return Ruling::No(Refusal::new(MapCode::DuplicateLayer));
+        }
+        if !self.limit.allows_one_more(self.layers.len()) {
+            return Ruling::No(Refusal::new(MapCode::TooManyLayers));
+        }
+        match layer.check(self) {
+            Ruling::Yes(()) => {
+                self.layers.push(LayerRef::new(id, layer));
+                Ruling::Yes(())
+            }
+            other => other,
+        }
     }
 
     /// Takes the layer `id` out.
-    pub fn remove_layer(&mut self, _id: LayerId) -> Verdict {
-        todo!("MP-1b: no-such-layer when absent")
+    pub fn remove_layer(&mut self, id: LayerId) -> Verdict {
+        match self.position(id) {
+            Some(at) => {
+                self.layers.remove(at);
+                Ruling::Yes(())
+            }
+            None => Ruling::No(Refusal::new(MapCode::NoSuchLayer)),
+        }
     }
 
     /// Moves the layer `id` to `position` (0 = bottom).
-    pub fn move_layer(&mut self, _id: LayerId, _position: usize) -> Verdict {
-        todo!("MP-1b: no-such-layer or bad-position")
+    pub fn move_layer(&mut self, id: LayerId, position: usize) -> Verdict {
+        let Some(at) = self.position(id) else {
+            return Ruling::No(Refusal::new(MapCode::NoSuchLayer));
+        };
+        if position >= self.layers.len() {
+            return Ruling::No(Refusal::new(MapCode::BadPosition));
+        }
+        let layer = self.layers.remove(at);
+        self.layers.insert(position, layer);
+        Ruling::Yes(())
+    }
+
+    fn position(&self, id: LayerId) -> Option<usize> {
+        self.layers.iter().position(|held| held.id() == id)
     }
 }

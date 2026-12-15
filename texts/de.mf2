@@ -1,0 +1,19 @@
+# Worte des Kartenmoduls (Unicode MessageFormat 2). Ein Eintrag je Zustand, Art und Ablehnung des Crates.
+# Quelle der Wahrheit; `fs-release pack-texts` packt sie. en.mf2 muss genau dieselben Schluessel haben (ein Test prueft das).
+map = Karte
+map.sample.name = Meine erste Karte
+map.layer.layer.tiles = Kartenkacheln
+map.layer.layer.places = Orte
+map.state.region.planned = Geplant
+map.state.region.downloading = Wird geladen
+map.state.region.ready = Fertig
+map.state.region.failed = Fehlgeschlagen
+map.state.region.cancelled = Abgebrochen
+map-error-duplicate-layer = Die Karte hat diese Ebene schon.
+map-error-bad-query = Die Ortsabfrage hat keine Ausdehnung: das Gebiet ist eine Linie oder ein Punkt.
+map-error-unknown-kind = Diese Art von Ebene ist hier nicht bekannt.
+map-error-bad-record = Der gespeicherten Ebene fehlt ein Feld oder es ist falsch.
+map-error-too-many-layers = Die Karte hat so viele Ebenen, wie sie haben darf.
+map-error-no-such-layer = Die Karte hat keine solche Ebene.
+map-error-bad-position = Diese Stelle liegt ausserhalb der Liste der Ebenen.
+map-error-unfit = Diese Meldung passt nicht zum Zustand des Ladens.

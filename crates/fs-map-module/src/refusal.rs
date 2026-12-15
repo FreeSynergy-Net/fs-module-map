@@ -19,6 +19,8 @@ pub enum MapCode {
     UnknownKind,
     /// A layer record that does not have the fields its kind needs.
     BadRecord,
+    /// The map holds as many layers as its limit allows.
+    TooManyLayers,
     /// The map has no such layer.
     NoSuchLayer,
     /// A position outside the list of layers.
@@ -35,6 +37,7 @@ impl ErrorCode for MapCode {
         Self::BadQuery,
         Self::UnknownKind,
         Self::BadRecord,
+        Self::TooManyLayers,
         Self::NoSuchLayer,
         Self::BadPosition,
         Self::Unfit,
@@ -46,6 +49,7 @@ impl ErrorCode for MapCode {
             Self::BadQuery => "bad-query",
             Self::UnknownKind => "unknown-kind",
             Self::BadRecord => "bad-record",
+            Self::TooManyLayers => "too-many-layers",
             Self::NoSuchLayer => "no-such-layer",
             Self::BadPosition => "bad-position",
             Self::Unfit => "unfit",
@@ -113,7 +117,7 @@ impl Why for Refusal {
     fn kind(&self) -> &'static dyn ProblemKind {
         // A closed set of two kinds of problem, matched in this one place.
         match self.0 {
-            MapCode::DuplicateLayer | MapCode::Unfit => &Conflict,
+            MapCode::DuplicateLayer | MapCode::TooManyLayers | MapCode::Unfit => &Conflict,
             MapCode::BadQuery
             | MapCode::UnknownKind
             | MapCode::BadRecord

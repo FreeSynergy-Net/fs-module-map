@@ -5,7 +5,9 @@
 
 use fs_kernel_registry::{Keyed, Refused, Registry};
 
-use crate::{Layer, LayerRecord, Refusal};
+use fs_types::contract_name::CheckedName;
+
+use crate::{Layer, LayerRecord, MapCode, PlacesLayerReader, Refusal, TilesLayerReader};
 
 /// Pattern: Strategy in a Registry - rebuilds the layers of ONE kind from their stored form. Its [`Keyed::key`] is the kind name.
 pub trait LayerReader: Keyed + Send + Sync {
@@ -23,9 +25,30 @@ pub struct LayerKinds {
 
 impl LayerKinds {
     /// The kinds of this crate (`layer.tiles`, `layer.places`).
+    ///
+    /// # Panics
+    /// Never: the two kind names differ (a test builds it).
     #[must_use]
     pub fn standard() -> Self {
-        todo!("MP-1b: register TilesLayerReader and PlacesLayerReader")
+        let mut kinds = Self::new();
+        for reader in [
+            Box::new(TilesLayerReader) as Box<dyn LayerReader>,
+            Box::new(PlacesLayerReader),
+        ] {
+            // The two keys are different constants of this crate; a clash would be a bug found by the first test.
+            kinds
+                .register(reader)
+                .expect("the standard kinds have different names");
+        }
+        kinds
+    }
+
+    /// No kind at all; the composition root adds the readers it wants.
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            readers: Registry::new(),
+        }
     }
 
     /// Adds the reader of one more kind.
@@ -41,8 +64,17 @@ impl LayerKinds {
     ///
     /// # Errors
     /// `unknown-kind`: no reader for the kind; `bad-record`: the reader refuses the fields.
-    pub fn from_as2(&self, _record: &LayerRecord) -> Result<Box<dyn Layer>, Refusal> {
-        let _ = &self.readers;
-        todo!("MP-1b: look the kind up, tell the reader")
+    pub fn from_as2(&self, record: &LayerRecord) -> Result<Box<dyn Layer>, Refusal> {
+        self.readers
+            .get(record.kind().as_str())
+            .ok_or_else(|| Refusal::new(MapCode::UnknownKind))?
+            .read(record)
+    }
+}
+
+impl Default for LayerKinds {
+    /// No kind at all, like [`LayerKinds::new`].
+    fn default() -> Self {
+        Self::new()
     }
 }

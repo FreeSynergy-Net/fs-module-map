@@ -27,3 +27,11 @@ fs-tiles = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
+
+[features]
+# The rows every kind of layer must pass (`kit::run`). Test equipment, never in `default`.
+conformance = []
+
+[[test]]
+name = "kit"
+required-features = ["conformance"]

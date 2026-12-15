@@ -1,0 +1,19 @@
+# Words of the map module (Unicode MessageFormat 2). One entry per state, kind and refusal of the crate.
+# Source of truth; `fs-release pack-texts` packs it. de.mf2 must have exactly the same keys (a test checks it).
+map = Map
+map.sample.name = My first map
+map.layer.layer.tiles = Map tiles
+map.layer.layer.places = Places
+map.state.region.planned = Planned
+map.state.region.downloading = Downloading
+map.state.region.ready = Ready
+map.state.region.failed = Failed
+map.state.region.cancelled = Cancelled
+map-error-duplicate-layer = The map has this layer already.
+map-error-bad-query = The places query has no extent: the area is a line or a point.
+map-error-unknown-kind = This kind of layer is not known here.
+map-error-bad-record = The stored layer is missing a field or has a wrong one.
+map-error-too-many-layers = The map holds as many layers as it may.
+map-error-no-such-layer = The map has no such layer.
+map-error-bad-position = That position is outside the list of layers.
+map-error-unfit = This report does not fit the state of the download.

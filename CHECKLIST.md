@@ -3,7 +3,7 @@
 Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); stored as ActivityStreams 2, OWS Context only as import and export.
 
 - [ ] MP-1a: the interface commit (traits and types, `todo!()` bodies) is reviewed by an Opus trait review before any body is written.
-- [ ] MP-1b: `Map`, `TilesLayer`, the texts (en, de) and the kit rows, with bodies.
+- [x] (15.12.2026) MP-1b: `Map`, `TilesLayer`, `PlacesLayer`, the registry, the texts (en, de) and the kit rows, with bodies.
 - [ ] MP-1c: the store over the object model (fs-objects), the catalog (`commands.json`, `types.bin`, texts). Full review before a tag (rights, audience, privacy).
 - [ ] MP-1d: the service on the module kit (`ServiceStart`, `OwnerOnly`, `type_registry()`). Full review before a tag.
 - [ ] MP-2: `PlacesLayer` as a stored query only (kind, group, area); the viewer resolves it with the viewer's own rights, this module never asks the place module.

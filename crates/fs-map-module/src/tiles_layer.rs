@@ -5,10 +5,16 @@
 use fs_kernel_registry::Keyed;
 use fs_types::contract_name::CheckedName;
 
-use crate::{Layer, LayerKind, LayerReader, LayerRecord, Map, Refusal, SourceName, Verdict};
+use crate::repeated::not_repeated;
+use crate::{
+    FieldName, FieldValue, Layer, LayerKind, LayerReader, LayerRecord, Map, MapCode, Refusal,
+    SourceName, Verdict,
+};
 
 /// The kind name of [`TilesLayer`].
 static KIND: LayerKind = LayerKind::fixed("layer.tiles");
+
+static SOURCE: FieldName = FieldName::fixed("source");
 
 /// Pattern: Strategy - a layer of tiles from one source of the host's source list, named by [`SourceName`].
 #[derive(Clone, Debug)]
@@ -35,12 +41,17 @@ impl Layer for TilesLayer {
         KIND.clone()
     }
 
-    fn check(&self, _map: &Map) -> Verdict {
-        todo!("MP-1b: no second tiles layer of the same source in the map")
+    /// Only what this module owns: the source name is well-formed by its type, and the map has no tiles layer of the same
+    /// source yet. That the source exists is never claimed (it is shown at draw time).
+    fn check(&self, map: &Map) -> Verdict {
+        not_repeated(self, map)
     }
 
     fn to_as2(&self) -> LayerRecord {
-        todo!("MP-1b: kind and the field `source`")
+        LayerRecord::new(KIND.clone()).with(
+            SOURCE.clone(),
+            FieldValue::Text(self.source.as_str().to_owned()),
+        )
     }
 }
 
@@ -55,7 +66,12 @@ impl Keyed for TilesLayerReader {
 }
 
 impl LayerReader for TilesLayerReader {
-    fn read(&self, _record: &LayerRecord) -> Result<Box<dyn Layer>, Refusal> {
-        todo!("MP-1b: the field `source` as a SourceName")
+    fn read(&self, record: &LayerRecord) -> Result<Box<dyn Layer>, Refusal> {
+        let bad = || Refusal::new(MapCode::BadRecord);
+        let Some(FieldValue::Text(text)) = record.get(&SOURCE) else {
+            return Err(bad());
+        };
+        let source = SourceName::parse(text).map_err(|_| bad())?;
+        Ok(Box::new(TilesLayer::new(source)))
     }
 }
