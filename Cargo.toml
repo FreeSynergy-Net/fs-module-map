@@ -13,7 +13,6 @@ rust-version = "1.99"
 # DEV-ONLY (CLAUDE.md 4b): the 0.7.0 interfaces line and the rpc head are not in the registry yet.
 # This block MUST be removed before any release; then take the registry versions.
 # Form found by the starter probe: the table named by the registry index URL (a second table form is ignored).
-# fs-tiles, fs-geo and fs-delivery are git dependencies of the crate (untagged heads); their own registry pins are met by the patches below.
 [patch."https://github.com/FreeSynergy-Net/fs-crates"]
 # The rpc head next/0.7.0 (af3f8d47): the door (`Guarded`), the owner-only rights, the shell every module service starts with.
 fs-kernel-rights = { git = "https://github.com/FreeSynergy-Net/fs-kernel-rpc", rev = "af3f8d47f6cfb087890eefe7cd20cfec7883f70e" }

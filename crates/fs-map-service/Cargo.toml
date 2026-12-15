@@ -31,8 +31,8 @@ fs-person-service = { version = "0.7.0", registry = "freesynergy", default-featu
 fs-kernel-types = { version = "0.1.13", registry = "freesynergy", features = ["v7"] }
 fs-kernel-decision = { version = "0.7.1", registry = "freesynergy" }
 fs-interfaces = { version = "0.7.1", registry = "freesynergy" }
-fs-geo = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-geo", rev = "cfa34c0a8fe0d469f6b5bb3abf69073328476b85" }
-fs-tiles = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-tiles", rev = "266a4ef52fe8098feca6efd1804510302433b11e" }
+fs-geo = { version = "0.0.1", registry = "freesynergy" }
+fs-tiles = { version = "0.0.1", registry = "freesynergy" }
 fs-objects = { version = "0.3", registry = "freesynergy" }
 fs-types = { version = "0.1", registry = "freesynergy" }
 capnp = "0.27"

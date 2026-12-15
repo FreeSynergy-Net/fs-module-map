@@ -671,11 +671,13 @@ dependencies = [
 [[package]]
 name = "fs-delivery"
 version = "0.0.1"
-source = "git+https://github.com/FreeSynergy-Net/fs-lib-delivery?rev=51472085639c260b631b2af7d0520cf3c8857399#51472085639c260b631b2af7d0520cf3c8857399"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "12449bc92d2bd2b8c081257704cbf264b4ae7474c8f4331d90f84246790128bb"
 dependencies = [
  "fs-kernel-decision",
+ "fs-kernel-license",
  "fs-kernel-registry",
- "fs-types",
+ "fs-kernel-types",
  "sha2",
  "toml 0.9.12+spec-1.1.0",
  "url",
@@ -684,9 +686,10 @@ dependencies = [
 [[package]]
 name = "fs-geo"
 version = "0.0.1"
-source = "git+https://github.com/FreeSynergy-Net/fs-lib-geo?rev=cfa34c0a8fe0d469f6b5bb3abf69073328476b85#cfa34c0a8fe0d469f6b5bb3abf69073328476b85"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "11199cc489bcf1794843c7cfcc7c993955f8b088b85cf20c46a95afb24748bcf"
 dependencies = [
- "fs-types",
+ "fs-kernel-types",
  "geo",
  "geojson",
 ]
@@ -753,6 +756,18 @@ dependencies = [
  "fs-kernel-registry",
  "fs-types",
  "semver",
+]
+
+[[package]]
+name = "fs-kernel-license"
+version = "0.7.1"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "7eda27ace83a28c5be92296779beb0192bf9aeaffd1063d1d7ddad5c8c17b24c"
+dependencies = [
+ "fs-kernel-decision",
+ "fs-kernel-registry",
+ "fs-types",
+ "spdx",
 ]
 
 [[package]]
@@ -1071,7 +1086,8 @@ dependencies = [
 [[package]]
 name = "fs-tiles"
 version = "0.0.1"
-source = "git+https://github.com/FreeSynergy-Net/fs-lib-tiles?rev=266a4ef52fe8098feca6efd1804510302433b11e#266a4ef52fe8098feca6efd1804510302433b11e"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "7decbd6012aa0eeb27e5ea334465453d2f755f7bbbf8d6b29262cbae76830a2f"
 dependencies = [
  "async-trait",
  "bytes",
@@ -1080,7 +1096,8 @@ dependencies = [
  "fs-geo",
  "fs-interfaces",
  "fs-kernel-decision",
- "fs-types",
+ "fs-kernel-license",
+ "fs-kernel-types",
  "toml 0.9.12+spec-1.1.0",
 ]
 
@@ -2836,6 +2853,15 @@ name = "softaes"
 version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c63890bd112432d974bab5e562a256e2ea23c6b690c02f0e2210d774e6ead2b"
+
+[[package]]
+name = "spdx"
+version = "0.13.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "25ee68a0bcb4ca2153e4ddaafe134777134e46913edbb2707e139ab5225959f6"
+dependencies = [
+ "smallvec",
+]
 
 [[package]]
 name = "spin"
