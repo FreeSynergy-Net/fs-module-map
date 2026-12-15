@@ -224,12 +224,47 @@ pub const CREATE: [(&str, &str); 4] = [
     ("zoom", "5"),
 ];
 
+#[allow(unused_macros)]
 macro_rules! connected {
     ($s:ident, $body:block) => {{
         let dir = tempfile::Builder::new().prefix("fs").tempdir().unwrap();
         LocalSet::new()
             .run_until(async {
                 let (socket, _stop) = serve(dir.path(), me(), OsUserIsPerson).await;
+                let c = fs_rpc::connect::<form_source::Client>(&socket)
+                    .await
+                    .unwrap();
+                let $s = &c.client;
+                $body
+            })
+            .await;
+    }};
+}
+
+/// The area the scenarios use: a refusal must never contain these numbers.
+pub const AREA: [(&str, &str); 6] = [
+    ("area.west", "5.5"),
+    ("area.south", "47.25"),
+    ("area.east", "15.5"),
+    ("area.north", "55.25"),
+    ("zoom.min", "3"),
+    ("zoom.max", "5"),
+];
+
+pub fn create_args(name: &str) -> Vec<(&str, &str)> {
+    let mut args = vec![("name", name), ("source", "source.osm")];
+    args.extend(AREA);
+    args
+}
+
+#[allow(unused_macros)]
+macro_rules! connected_files {
+    ($s:ident, $files:expr, $body:block) => {{
+        let dir = tempfile::Builder::new().prefix("fs").tempdir().unwrap();
+        LocalSet::new()
+            .run_until(async {
+                let (socket, _stop) =
+                    serve_files(dir.path(), me(), OsUserIsPerson, Limits::standard(), $files).await;
                 let c = fs_rpc::connect::<form_source::Client>(&socket)
                     .await
                     .unwrap();
