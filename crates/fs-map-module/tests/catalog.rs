@@ -104,10 +104,16 @@ fn the_arguments_a_command_takes_are_the_parameters_of_the_file() {
     );
     assert_eq!(names("layer.remove"), ["id", "layer"]);
     assert_eq!(names("layer.move"), ["id", "layer", "position"]);
+    assert_eq!(names("region.progress"), ["id", "tiles", "bytes"]);
+    assert_eq!(names("region.failed"), ["id", "code"]);
+    assert_eq!(
+        names("region.finished"),
+        ["id", "file.iri", "file.sha256", "file.media-type", "bytes"]
+    );
 }
 
 #[test]
-fn nothing_is_deleted_and_every_write_but_create_names_the_revision() {
+fn nothing_is_deleted_and_every_write_of_a_wish_names_the_revision() {
     let all = commands();
     assert!(
         all.iter()
@@ -117,7 +123,14 @@ fn nothing_is_deleted_and_every_write_but_create_names_the_revision() {
         let key = c["capability"].as_str().unwrap();
         let writes_one = matches!(
             key,
-            "map.update" | "layer.add" | "layer.remove" | "layer.move"
+            "map.update"
+                | "layer.add"
+                | "layer.remove"
+                | "layer.move"
+                | "region.download"
+                | "region.cancel"
+                | "region.retry"
+                | "region.remove"
         );
         assert_eq!(c["expect"] == "required", writes_one, "{key}");
     }

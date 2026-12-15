@@ -8,8 +8,13 @@ use fs_tiles::{ByteSize, TileCode, TileCount};
 use fs_kernel_types::FileRef;
 
 use fs_kernel_decision::Ruling;
+use fs_kernel_types::coded::ErrorCode as _;
 
-use crate::{MapCode, Progress, Refusal, RegionState, StateName, Verdict, region_state::Next};
+use crate::state_kinds::{file_fields, number_field};
+use crate::{
+    FieldName, FieldValue, MapCode, Progress, Refusal, RegionState, StateName, StateRecord,
+    Verdict, region_state::Next,
+};
 
 macro_rules! state_name {
     ($const:ident, $word:literal) => {
@@ -134,6 +139,10 @@ impl RegionState for Planned {
         PLANNED
     }
 
+    fn to_as2(&self) -> StateRecord {
+        StateRecord::new(PLANNED)
+    }
+
     fn cancel(&self) -> Next {
         becomes(Cancelled)
     }
@@ -161,6 +170,18 @@ impl RegionState for Planned {
 impl RegionState for Downloading {
     fn name(&self) -> StateName {
         DOWNLOADING
+    }
+
+    fn to_as2(&self) -> StateRecord {
+        StateRecord::new(DOWNLOADING)
+            .with(
+                number_field("tiles", self.tiles.get()).0,
+                number_field("tiles", self.tiles.get()).1,
+            )
+            .with(
+                number_field("bytes", self.bytes.bytes()).0,
+                number_field("bytes", self.bytes.bytes()).1,
+            )
     }
 
     fn start(&self) -> Next {
@@ -198,6 +219,15 @@ impl RegionState for Ready {
         READY
     }
 
+    fn to_as2(&self) -> StateRecord {
+        let mut record = StateRecord::new(READY);
+        for (name, value) in file_fields(&self.file) {
+            record = record.with(name, value);
+        }
+        let (name, value) = number_field("bytes", self.bytes.bytes());
+        record.with(name, value)
+    }
+
     fn cancel(&self) -> Next {
         Ruling::No(forbids())
     }
@@ -230,6 +260,13 @@ impl RegionState for Failed {
         FAILED
     }
 
+    fn to_as2(&self) -> StateRecord {
+        StateRecord::new(FAILED).with(
+            FieldName::fixed("code"),
+            FieldValue::Text(self.code.as_str().to_owned()),
+        )
+    }
+
     fn cancel(&self) -> Next {
         Ruling::No(forbids())
     }
@@ -260,6 +297,10 @@ impl RegionState for Failed {
 impl RegionState for Cancelled {
     fn name(&self) -> StateName {
         CANCELLED
+    }
+
+    fn to_as2(&self) -> StateRecord {
+        StateRecord::new(CANCELLED)
     }
 
     fn cancel(&self) -> Next {

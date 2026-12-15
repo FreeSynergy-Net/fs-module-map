@@ -149,7 +149,7 @@ enum Expect {
     No(MapCode),
 }
 
-fn pmtiles(sha: u8) -> fs_kernel_types::FileRef {
+pub(crate) fn pmtiles(sha: u8) -> fs_kernel_types::FileRef {
     fs_kernel_types::FileRef {
         iri: <fs_kernel_types::Reference as fs_kernel_types::BasicValue>::parse(
             "https://example.org/files/1",
@@ -160,7 +160,12 @@ fn pmtiles(sha: u8) -> fs_kernel_types::FileRef {
     }
 }
 
-fn sample_region(state: &str) -> crate::OfflineRegion {
+/// A region in the named state, set up through its own actions (the rows use it).
+///
+/// # Panics
+/// A name that is no state.
+#[must_use]
+pub fn sample_region(state: &str) -> crate::OfflineRegion {
     use crate::{Failed, Planned};
     use fs_geo::{Bounds, Latitude, Longitude};
     use fs_tiles::{ByteSize, RegionName, TileCode, TileCount, ZoomRange};

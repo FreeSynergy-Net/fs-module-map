@@ -6,7 +6,7 @@ use std::fmt::Debug;
 
 use fs_kernel_decision::Ruling;
 
-use crate::{Progress, Refusal, StateName, Verdict};
+use crate::{Progress, Refusal, StateName, StateRecord, Verdict};
 
 /// Pattern: State - the state a region becomes (yes carries it), or the refusal, or what is missing.
 pub type Next = Ruling<Box<dyn RegionState>, Refusal>;
@@ -20,6 +20,9 @@ pub type Next = Ruling<Box<dyn RegionState>, Refusal>;
 pub trait RegionState: Debug + Send + Sync {
     /// The name of this state: the key of its text object, never a string compare.
     fn name(&self) -> StateName;
+
+    /// Writes itself into its stored form; [`StateKinds::from_as2`](crate::StateKinds::from_as2) rebuilds it.
+    fn to_as2(&self) -> StateRecord;
 
     /// The wish to run the order (the host then runs it and tells the state): only a planned region starts.
     fn start(&self) -> Next;

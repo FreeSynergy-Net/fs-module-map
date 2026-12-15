@@ -77,3 +77,50 @@ impl MapLimits {
         }
     }
 }
+
+/// Pattern: Value Object - the most offline regions one person may keep.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RegionLimit(usize);
+
+impl RegionLimit {
+    /// A limit of `regions` (from a settings profile).
+    #[must_use]
+    pub const fn new(regions: usize) -> Self {
+        Self(regions)
+    }
+
+    /// Whether a person who holds `held` regions may keep one more.
+    #[must_use]
+    pub const fn allows_one_more(self, held: usize) -> bool {
+        held < self.0
+    }
+}
+
+/// The default cap of regions of one person (a default as data).
+const DEFAULT_REGIONS: usize = 100;
+/// The default cap of tiles of one region (the figure of the cut; the host's `RegionDownload` has the last word).
+const DEFAULT_REGION_TILES: u64 = 200_000;
+
+/// Pattern: Parameter Object (data with a default) - what a person may set about offline regions: how many, how big (in tiles)
+/// and how big a stored record. Nothing picks its own limits: the composition root hands them in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RegionLimits {
+    /// The most regions of one person.
+    pub regions: RegionLimit,
+    /// The most tiles of one region (a floor of sanity; terms and the real count rule are the host's).
+    pub tiles: fs_tiles::TileCount,
+    /// The biggest stored record of one region.
+    pub record: RecordLimit,
+}
+
+impl RegionLimits {
+    /// The shipped defaults.
+    #[must_use]
+    pub const fn standard() -> Self {
+        Self {
+            regions: RegionLimit::new(DEFAULT_REGIONS),
+            tiles: fs_tiles::TileCount::new(DEFAULT_REGION_TILES),
+            record: RecordLimit::new(1 << 16),
+        }
+    }
+}

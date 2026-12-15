@@ -406,6 +406,499 @@
           "de": "Verschiebt eine Ebene einer Karte an eine Stelle der Zeichenfolge (0 ist unten). Die Fassung, die du sahst, ist Pflicht in expect."
         }
       }
+    },
+    {
+      "capability": "region.list",
+      "object": "OfflineRegion",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.list",
+      "access": "read",
+      "params": [
+        {
+          "path": "cursor",
+          "type": "text",
+          "label": "map.param.cursor",
+          "hint": "map.hint.cursor",
+          "order": 1
+        },
+        {
+          "path": "limit",
+          "type": "number",
+          "label": "map.param.limit",
+          "hint": "map.hint.limit",
+          "order": 2,
+          "min": 1,
+          "max": 500
+        }
+      ],
+      "help": {
+        "topic": "region-list",
+        "text": {
+          "en": "List your offline regions, one page at a time. Only your own regions are listed. The answer is region-list:<n>, with :more when another page follows.",
+          "de": "Listet deine Offline-Gebiete seitenweise auf. Nur deine eigenen Gebiete werden gelistet. Die Antwort ist region-list:<n>, mit :more, wenn eine weitere Seite folgt."
+        }
+      }
+    },
+    {
+      "capability": "region.get",
+      "object": "OfflineRegion",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.get",
+      "access": "read",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "region.param.id",
+          "hint": "region.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "region-get",
+        "text": {
+          "en": "Look up one of your regions by its id. The answer is region-found. An unknown id, and the region of someone else, are refused alike with unknown-record.",
+          "de": "Sucht eines deiner Gebiete ueber seine Id. Die Antwort ist region-found. Eine unbekannte Id und das Gebiet eines anderen Menschen werden gleich mit unknown-record abgelehnt."
+        }
+      }
+    },
+    {
+      "capability": "region.plan",
+      "object": "OfflineRegion",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.plan",
+      "access": "read",
+      "params": [
+        {
+          "path": "area.west",
+          "type": "number",
+          "label": "layer.west",
+          "hint": "layer.hint.edge",
+          "order": 1,
+          "required": true,
+          "group": "region.group.area"
+        },
+        {
+          "path": "area.south",
+          "type": "number",
+          "label": "layer.south",
+          "hint": "layer.hint.edge",
+          "order": 2,
+          "required": true,
+          "group": "region.group.area"
+        },
+        {
+          "path": "area.east",
+          "type": "number",
+          "label": "layer.east",
+          "hint": "layer.hint.edge",
+          "order": 3,
+          "required": true,
+          "group": "region.group.area"
+        },
+        {
+          "path": "area.north",
+          "type": "number",
+          "label": "layer.north",
+          "hint": "layer.hint.edge",
+          "order": 4,
+          "required": true,
+          "group": "region.group.area"
+        },
+        {
+          "path": "zoom.min",
+          "type": "number",
+          "label": "region.zoom-min",
+          "hint": "region.hint.zoom",
+          "order": 5,
+          "required": true,
+          "group": "region.group.area"
+        },
+        {
+          "path": "zoom.max",
+          "type": "number",
+          "label": "region.zoom-max",
+          "hint": "region.hint.zoom",
+          "order": 6,
+          "required": true,
+          "group": "region.group.area"
+        }
+      ],
+      "help": {
+        "topic": "region-plan",
+        "text": {
+          "en": "Count the tiles an area would need at the zoom levels asked, and nothing else: no source is asked, nothing is written. The answer is region-plan:<tiles>.",
+          "de": "Zaehlt die Kacheln, die ein Gebiet bei den gewuenschten Zoomstufen braeuchte, und sonst nichts: keine Quelle wird gefragt, nichts wird geschrieben. Die Antwort ist region-plan:<Kacheln>."
+        }
+      }
+    },
+    {
+      "capability": "region.create",
+      "object": "OfflineRegion",
+      "activity": "Create",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.create",
+      "access": "write",
+      "params": [
+        {
+          "path": "name",
+          "type": "text",
+          "label": "region.name",
+          "hint": "region.hint.name",
+          "order": 1,
+          "required": true,
+          "group": "region.group.basic"
+        },
+        {
+          "path": "source",
+          "type": "text",
+          "label": "region.source",
+          "hint": "region.hint.source",
+          "order": 2,
+          "required": true,
+          "group": "region.group.basic"
+        },
+        {
+          "path": "area.west",
+          "type": "number",
+          "label": "layer.west",
+          "hint": "layer.hint.edge",
+          "order": 3,
+          "required": true,
+          "group": "region.group.area"
+        },
+        {
+          "path": "area.south",
+          "type": "number",
+          "label": "layer.south",
+          "hint": "layer.hint.edge",
+          "order": 4,
+          "required": true,
+          "group": "region.group.area"
+        },
+        {
+          "path": "area.east",
+          "type": "number",
+          "label": "layer.east",
+          "hint": "layer.hint.edge",
+          "order": 5,
+          "required": true,
+          "group": "region.group.area"
+        },
+        {
+          "path": "area.north",
+          "type": "number",
+          "label": "layer.north",
+          "hint": "layer.hint.edge",
+          "order": 6,
+          "required": true,
+          "group": "region.group.area"
+        },
+        {
+          "path": "zoom.min",
+          "type": "number",
+          "label": "region.zoom-min",
+          "hint": "region.hint.zoom",
+          "order": 7,
+          "required": true,
+          "group": "region.group.area"
+        },
+        {
+          "path": "zoom.max",
+          "type": "number",
+          "label": "region.zoom-max",
+          "hint": "region.hint.zoom",
+          "order": 8,
+          "required": true,
+          "group": "region.group.area"
+        }
+      ],
+      "help": {
+        "topic": "region-create",
+        "text": {
+          "en": "Write down the wish for an offline region: a name, the area, the zoom levels and the name of the source. Nothing is downloaded; the region is planned. The answer is its id.",
+          "de": "Schreibt den Wunsch nach einem Offline-Gebiet auf: Name, Gebiet, Zoomstufen und Name der Quelle. Es wird nichts geladen; das Gebiet ist geplant. Die Antwort ist seine Id."
+        }
+      }
+    },
+    {
+      "capability": "region.download",
+      "object": "OfflineRegion",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.download",
+      "access": "write",
+      "expect": "required",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "region.param.id",
+          "hint": "region.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "region-download",
+        "text": {
+          "en": "Record that the region is to be downloaded now. The module does not download: the host on your own seat runs it and tells the state back. The revision you saw is required in expect.",
+          "de": "Haelt fest, dass das Gebiet jetzt geladen werden soll. Das Modul laedt nicht selbst: der Host auf deinem eigenen Platz fuehrt es aus und meldet den Zustand zurueck. Die Fassung, die du sahst, ist Pflicht in expect."
+        }
+      }
+    },
+    {
+      "capability": "region.cancel",
+      "object": "OfflineRegion",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.cancel",
+      "access": "write",
+      "expect": "required",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "region.param.id",
+          "hint": "region.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "region-cancel",
+        "text": {
+          "en": "Stop a planned or running region order. The revision you saw is required in expect.",
+          "de": "Haelt einen geplanten oder laufenden Gebietsauftrag an. Die Fassung, die du sahst, ist Pflicht in expect."
+        }
+      }
+    },
+    {
+      "capability": "region.retry",
+      "object": "OfflineRegion",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.retry",
+      "access": "write",
+      "expect": "required",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "region.param.id",
+          "hint": "region.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "region-retry",
+        "text": {
+          "en": "Run a failed or cancelled region order again from the start. The revision you saw is required in expect.",
+          "de": "Fuehrt einen fehlgeschlagenen oder abgebrochenen Gebietsauftrag noch einmal von vorn aus. Die Fassung, die du sahst, ist Pflicht in expect."
+        }
+      }
+    },
+    {
+      "capability": "region.remove",
+      "object": "OfflineRegion",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.remove",
+      "access": "write",
+      "expect": "required",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "region.param.id",
+          "hint": "region.hint.id",
+          "order": 1
+        }
+      ],
+      "help": {
+        "topic": "region-remove",
+        "text": {
+          "en": "Remove a region record that is not downloading. The revision you saw is required in expect.",
+          "de": "Entfernt einen Gebietseintrag, der nicht gerade laedt. Die Fassung, die du sahst, ist Pflicht in expect."
+        }
+      }
+    },
+    {
+      "capability": "region.progress",
+      "object": "OfflineRegion",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.progress",
+      "access": "write",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "region.param.id",
+          "hint": "region.hint.id",
+          "order": 1
+        },
+        {
+          "path": "tiles",
+          "type": "number",
+          "label": "region.tiles",
+          "hint": "region.hint.tiles",
+          "order": 2,
+          "required": true
+        },
+        {
+          "path": "bytes",
+          "type": "number",
+          "label": "region.bytes",
+          "hint": "region.hint.bytes",
+          "order": 3,
+          "required": true
+        }
+      ],
+      "help": {
+        "topic": "region-progress",
+        "text": {
+          "en": "The host tells how far the download is: tiles and bytes so far. Only a running region takes it; the numbers never go back and never pass the plan.",
+          "de": "Der Host meldet, wie weit das Laden ist: Kacheln und Bytes bisher. Nur ein laufendes Gebiet nimmt das an; die Zahlen gehen nie zurueck und nie ueber den Plan hinaus."
+        }
+      }
+    },
+    {
+      "capability": "region.finished",
+      "object": "OfflineRegion",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.finished",
+      "access": "write",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "region.param.id",
+          "hint": "region.hint.id",
+          "order": 1
+        },
+        {
+          "path": "file.iri",
+          "type": "text",
+          "label": "region.file-iri",
+          "hint": "region.hint.file-iri",
+          "order": 2,
+          "required": true
+        },
+        {
+          "path": "file.sha256",
+          "type": "text",
+          "label": "region.file-sha256",
+          "hint": "region.hint.file-sha256",
+          "order": 3,
+          "required": true
+        },
+        {
+          "path": "file.media-type",
+          "type": "text",
+          "label": "region.file-media-type",
+          "hint": "region.hint.file-media-type",
+          "order": 4,
+          "required": true
+        },
+        {
+          "path": "bytes",
+          "type": "number",
+          "label": "region.bytes",
+          "hint": "region.hint.bytes",
+          "order": 5,
+          "required": true
+        }
+      ],
+      "help": {
+        "topic": "region-finished",
+        "text": {
+          "en": "The host tells that the download is complete and kept as a file. The file must exist and be yours, else the answer is no-such-file. Told again with the same file it answers the same; another file is refused.",
+          "de": "Der Host meldet, dass das Laden fertig ist und als Datei gehalten wird. Die Datei muss es geben und dir gehoeren, sonst ist die Antwort no-such-file. Nochmal mit derselben Datei gemeldet antwortet es gleich; eine andere Datei wird abgelehnt."
+        }
+      }
+    },
+    {
+      "capability": "region.failed",
+      "object": "OfflineRegion",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "region.cmd.failed",
+      "access": "write",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "id",
+          "type": "text",
+          "label": "region.param.id",
+          "hint": "region.hint.id",
+          "order": 1
+        },
+        {
+          "path": "code",
+          "type": "text",
+          "label": "region.code",
+          "hint": "region.hint.code",
+          "order": 2,
+          "required": true
+        }
+      ],
+      "help": {
+        "topic": "region-failed",
+        "text": {
+          "en": "The host tells that the download failed, with the code of the reason (terms, too many tiles, source unavailable ...). Told again with the same code it answers the same.",
+          "de": "Der Host meldet, dass das Laden fehlschlug, mit dem Code des Grundes (Bedingungen, zu viele Kacheln, Quelle nicht erreichbar ...). Nochmal mit demselben Code gemeldet antwortet es gleich."
+        }
+      }
     }
   ]
 }
