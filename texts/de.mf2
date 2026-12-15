@@ -16,6 +16,8 @@ map-error-bad-record = Der gespeicherten Ebene fehlt ein Feld oder es ist falsch
 map-error-too-many-layers = Die Karte hat so viele Ebenen, wie sie haben darf.
 map-error-no-such-layer = Die Karte hat keine solche Ebene.
 map-error-bad-position = Diese Stelle liegt ausserhalb der Liste der Ebenen.
+map-error-state-forbids = Der Zustand des Ladens erlaubt das nicht.
+map-error-file-differs = Das Laden ist mit einer anderen Datei fertig.
 map-error-unfit = Diese Meldung passt nicht zum Zustand des Ladens.
 
 # Die Befehle, ihre Parameter und die Spalten (catalog/commands.json, catalog/forms.json).

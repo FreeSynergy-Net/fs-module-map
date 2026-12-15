@@ -25,6 +25,10 @@ pub enum MapCode {
     NoSuchLayer,
     /// A position outside the list of layers.
     BadPosition,
+    /// The state of the region does not allow this action (a ready region cannot be cancelled, a running one not removed).
+    StateForbids,
+    /// A finished report names another file than the one the region is ready with.
+    FileDiffers,
     /// A progress report that does not fit the state of the region.
     Unfit,
 }
@@ -40,6 +44,8 @@ impl ErrorCode for MapCode {
         Self::TooManyLayers,
         Self::NoSuchLayer,
         Self::BadPosition,
+        Self::StateForbids,
+        Self::FileDiffers,
         Self::Unfit,
     ];
 
@@ -52,6 +58,8 @@ impl ErrorCode for MapCode {
             Self::TooManyLayers => "too-many-layers",
             Self::NoSuchLayer => "no-such-layer",
             Self::BadPosition => "bad-position",
+            Self::StateForbids => "state-forbids",
+            Self::FileDiffers => "file-differs",
             Self::Unfit => "unfit",
         }
     }
@@ -117,7 +125,11 @@ impl Why for Refusal {
     fn kind(&self) -> &'static dyn ProblemKind {
         // A closed set of two kinds of problem, matched in this one place.
         match self.0 {
-            MapCode::DuplicateLayer | MapCode::TooManyLayers | MapCode::Unfit => &Conflict,
+            MapCode::DuplicateLayer
+            | MapCode::TooManyLayers
+            | MapCode::StateForbids
+            | MapCode::FileDiffers
+            | MapCode::Unfit => &Conflict,
             MapCode::BadQuery
             | MapCode::UnknownKind
             | MapCode::BadRecord

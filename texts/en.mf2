@@ -16,6 +16,8 @@ map-error-bad-record = The stored layer is missing a field or has a wrong one.
 map-error-too-many-layers = The map holds as many layers as it may.
 map-error-no-such-layer = The map has no such layer.
 map-error-bad-position = That position is outside the list of layers.
+map-error-state-forbids = The state of the download does not allow that.
+map-error-file-differs = The download is ready with another file.
 map-error-unfit = This report does not fit the state of the download.
 
 # The commands, their parameters and the columns (catalog/commands.json, catalog/forms.json).

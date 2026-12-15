@@ -28,3 +28,8 @@ fn samples() -> Vec<Box<dyn Layer>> {
 fn the_standard_kinds_pass_the_kit() {
     kit::run(&LayerKinds::standard(), &samples);
 }
+
+#[test]
+fn the_states_of_a_region_meet_the_table() {
+    kit::run_states();
+}

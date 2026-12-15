@@ -21,6 +21,9 @@ pub trait RegionState: Debug + Send + Sync {
     /// The name of this state: the key of its text object, never a string compare.
     fn name(&self) -> StateName;
 
+    /// The wish to run the order (the host then runs it and tells the state): only a planned region starts.
+    fn start(&self) -> Next;
+
     /// The wish to stop the download.
     fn cancel(&self) -> Next;
 

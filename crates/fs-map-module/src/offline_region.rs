@@ -4,8 +4,10 @@
 //! host runs the download and tells the state; this record holds no source, no network and no profile choice.
 
 use fs_geo::Bounds;
+use fs_kernel_decision::Ruling;
 use fs_tiles::{Coverage, RegionName, ZoomRange};
 
+use crate::region_state::Next;
 use crate::{Estimate, Planned, Progress, RegionId, RegionState, SourceName, Verdict};
 
 /// Pattern: Aggregate - one offline region order: id, name, area, zoom range, the source by name and the state object.
@@ -84,23 +86,46 @@ impl OfflineRegion {
         Estimate::new(coverage.count(), coverage.per_zoom())
     }
 
-    /// The host's report: the state decides what it becomes; yes when the region moved on.
-    pub fn told(&mut self, _progress: &Progress) -> Verdict {
-        todo!("MP-3: self.state.told(progress), replace the state on yes")
+    /// The host's report: the state decides what it becomes; yes when the region moved on, no (`unfit`) when the report does
+    /// not fit the state.
+    pub fn told(&mut self, progress: &Progress) -> Verdict {
+        let next = self.state.told(progress);
+        self.moved(next)
+    }
+
+    /// The wish to run the order: tells the state (the host runs it, the module only records it).
+    pub fn start(&mut self) -> Verdict {
+        let next = self.state.start();
+        self.moved(next)
     }
 
     /// The wish to stop: tells the state.
     pub fn cancel(&mut self) -> Verdict {
-        todo!("MP-3: self.state.cancel(), replace the state on yes")
+        let next = self.state.cancel();
+        self.moved(next)
     }
 
     /// The wish to run the order again: tells the state.
     pub fn retry(&mut self) -> Verdict {
-        todo!("MP-3: self.state.retry(), replace the state on yes")
+        let next = self.state.retry();
+        self.moved(next)
     }
 
     /// The wish to delete the record: tells the state; the caller removes the record on yes.
     pub fn remove(&self) -> Verdict {
-        todo!("MP-3: self.state.remove()")
+        self.state.remove()
+    }
+
+    /// Takes the state a state answered with; every other answer passes through and changes nothing.
+    fn moved(&mut self, next: Next) -> Verdict {
+        match next {
+            Ruling::Yes(state) => {
+                self.state = state;
+                Ruling::Yes(())
+            }
+            Ruling::No(why) => Ruling::No(why),
+            Ruling::Nothing => Ruling::Nothing,
+            Ruling::NotYet(pending) => Ruling::NotYet(pending),
+        }
     }
 }
