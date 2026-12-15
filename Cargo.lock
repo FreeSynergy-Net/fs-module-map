@@ -794,7 +794,7 @@ source = "git+https://github.com/FreeSynergy-Net/fs-kernel-rpc?rev=af3f8d47f6cfb
 dependencies = [
  "capnp",
  "fs-kernel-interfaces",
- "fs-objects",
+ "fs-objects 0.2.1",
  "fs-rpc",
  "fs-types",
  "tokio",
@@ -895,7 +895,7 @@ dependencies = [
  "fs-kernel-types",
  "fs-map-module",
  "fs-map-store",
- "fs-objects",
+ "fs-objects 0.3.0",
  "fs-person-service",
  "fs-rpc",
  "fs-tiles",
@@ -911,7 +911,7 @@ dependencies = [
  "async-trait",
  "fs-kernel-types",
  "fs-map-module",
- "fs-objects",
+ "fs-objects 0.3.0",
  "serde_json",
  "tokio",
 ]
@@ -928,6 +928,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-object-model"
+version = "0.3.0"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "1607846bbb3b5a771cc84d806643c437f2787480c77b87b62301e2a7402a248b"
+dependencies = [
+ "chrono",
+ "serde",
+ "uuid",
+]
+
+[[package]]
 name = "fs-objects"
 version = "0.2.1"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -936,7 +947,29 @@ dependencies = [
  "async-trait",
  "base64",
  "chrono",
- "fs-object-model",
+ "fs-object-model 0.2.1",
+ "fs-types",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror",
+ "tokio",
+ "turso",
+ "unicode-normalization",
+ "uuid",
+]
+
+[[package]]
+name = "fs-objects"
+version = "0.3.0"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "648436373a3d0b40d52eebf15dfa62302f543f6fe51225ac7634451698f8830f"
+dependencies = [
+ "async-trait",
+ "base64",
+ "chrono",
+ "fs-object-model 0.3.0",
  "fs-types",
  "rustix 1.1.6",
  "serde",
@@ -959,7 +992,7 @@ dependencies = [
  "fs-kernel-interfaces",
  "fs-kernel-person-directory",
  "fs-lib-jscontact",
- "fs-objects",
+ "fs-objects 0.2.1",
  "fs-types",
  "serde_json",
  "tokio",
@@ -977,7 +1010,7 @@ dependencies = [
  "fs-kernel-person-directory",
  "fs-kernel-rights",
  "fs-kernel-service-kit",
- "fs-objects",
+ "fs-objects 0.2.1",
  "fs-person",
  "fs-rpc",
  "fs-trusted-path",
@@ -997,7 +1030,7 @@ dependencies = [
  "chrono",
  "fs-kernel-interfaces",
  "fs-kernel-rights",
- "fs-objects",
+ "fs-objects 0.2.1",
  "fs-trusted-path",
  "fs-types",
  "futures",

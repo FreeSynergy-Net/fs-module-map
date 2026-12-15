@@ -22,6 +22,7 @@ Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); s
 - [ ] Later: the sharing profile of a map (a rights profile as data, never a flag this module evaluates).
 - [ ] Later: layer description text; a per-layer style override once the map style catalog exists.
 - [ ] Tag gates: a full review (rights, privacy, files) before the tags of MP-1c and MP-1d; the `[patch]` block goes before any tag.
+- [ ] When person v0.7.0 is served in the registry: drop the person git pin (`fs-person`, `fs-person-service` in the `[patch]` block), move the rpc family (`fs-rpc`, `fs-kernel-rights`, `fs-kernel-service-kit`, `fs-kernel-service-shell`, `fs-trusted-path`) from the git rev af3f8d47 to registry 0.7.0 (tried 15.12.2026: with the old person rev 72172d8b two rpc lines break fs-person-service, 18 errors; a DEV patch to the unreviewed person rev 48b3f64e would build but is not taken), and the lock is back to one fs-objects (today 0.2.1 from the person pin and 0.3.0 here).
 - [ ] Two lines of the host side stay in other repos: the host runs the region downloads on the person's own seat, and the host source list reads the saved regions from here.
 - [ ] The capability keys `map.*` and `layer.*` are listed in the capability list of fs-kernel-interfaces (like `document.*`); until then they are unknown keys that a reader accepts.
 - [ ] A service-account actor for a background executor: today the host-told commands (`region.progress`, `region.finished`, `region.failed`) are accepted from the owner's own seat only, through the owner rules.
