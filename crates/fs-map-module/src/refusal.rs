@@ -27,6 +27,12 @@ pub enum MapCode {
     BadPosition,
     /// The state of the region does not allow this action (a ready region cannot be cancelled, a running one not removed).
     StateForbids,
+    /// The region is bigger (in tiles) than a region may be.
+    TooManyTiles,
+    /// The person holds as many regions as may be held.
+    TooManyRegions,
+    /// A finished report names a file that is not there (or not the owner's): the same answer for both.
+    NoSuchFile,
     /// A finished report names another file than the one the region is ready with.
     FileDiffers,
     /// A progress report that does not fit the state of the region.
@@ -45,6 +51,9 @@ impl ErrorCode for MapCode {
         Self::NoSuchLayer,
         Self::BadPosition,
         Self::StateForbids,
+        Self::TooManyTiles,
+        Self::TooManyRegions,
+        Self::NoSuchFile,
         Self::FileDiffers,
         Self::Unfit,
     ];
@@ -59,6 +68,9 @@ impl ErrorCode for MapCode {
             Self::NoSuchLayer => "no-such-layer",
             Self::BadPosition => "bad-position",
             Self::StateForbids => "state-forbids",
+            Self::TooManyTiles => "too-many-tiles",
+            Self::TooManyRegions => "too-many-regions",
+            Self::NoSuchFile => "no-such-file",
             Self::FileDiffers => "file-differs",
             Self::Unfit => "unfit",
         }
@@ -128,13 +140,16 @@ impl Why for Refusal {
             MapCode::DuplicateLayer
             | MapCode::TooManyLayers
             | MapCode::StateForbids
+            | MapCode::TooManyTiles
+            | MapCode::TooManyRegions
             | MapCode::FileDiffers
             | MapCode::Unfit => &Conflict,
             MapCode::BadQuery
             | MapCode::UnknownKind
             | MapCode::BadRecord
             | MapCode::NoSuchLayer
-            | MapCode::BadPosition => &Invalid,
+            | MapCode::BadPosition
+            | MapCode::NoSuchFile => &Invalid,
         }
     }
 

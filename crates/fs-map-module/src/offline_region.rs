@@ -43,6 +43,26 @@ impl OfflineRegion {
         }
     }
 
+    /// A region read back from a store, in the state it was kept in.
+    #[must_use]
+    pub fn kept(
+        id: RegionId,
+        name: RegionName,
+        area: Bounds,
+        zooms: ZoomRange,
+        source: SourceName,
+        state: Box<dyn RegionState>,
+    ) -> Self {
+        Self {
+            id,
+            name,
+            area,
+            zooms,
+            source,
+            state,
+        }
+    }
+
     /// The id.
     #[must_use]
     pub const fn id(&self) -> RegionId {

@@ -15,5 +15,7 @@
 #![warn(clippy::pedantic)]
 
 mod object_maps;
+mod object_regions;
 
 pub use object_maps::ObjectMaps;
+pub use object_regions::ObjectRegions;
