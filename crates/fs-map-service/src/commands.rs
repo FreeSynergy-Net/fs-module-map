@@ -28,21 +28,21 @@ use crate::errors::{refusal_of, refusal_of_map};
 use crate::forms::refuse;
 use crate::revision::revision_of;
 
-fn done(record: &str, text: &str) -> Applied {
+pub(crate) fn done(record: &str, text: &str) -> Applied {
     let mut done = Applied::default();
     record.clone_into(&mut done.record);
     text.clone_into(&mut done.text);
     done
 }
 
-fn set_only(c: &Invocation) -> Result<(), Refusal> {
+pub(crate) fn set_only(c: &Invocation) -> Result<(), Refusal> {
     if c.record.as_deref().is_some_and(|r| !r.is_empty()) {
         return Err(bad(&c.command, "is about the set: `record` must be empty"));
     }
     Ok(())
 }
 
-fn no_expect(c: &Invocation) -> Result<(), Refusal> {
+pub(crate) fn no_expect(c: &Invocation) -> Result<(), Refusal> {
     if c.expect.is_some() {
         return Err(refuse(
             kinds::UNSUPPORTED,
@@ -56,7 +56,7 @@ fn no_expect(c: &Invocation) -> Result<(), Refusal> {
 }
 
 /// The revision the caller saw, from `expect`.
-fn seen(c: &Invocation) -> Result<Revision, Refusal> {
+pub(crate) fn seen(c: &Invocation) -> Result<Revision, Refusal> {
     c.expected_revision()
         .as_ref()
         .and_then(revision_of)
@@ -72,7 +72,7 @@ fn seen(c: &Invocation) -> Result<Revision, Refusal> {
 }
 
 /// The map's own yes, or its no as the refusal of the contract; nothing and not-yet are a refusal that says nothing of the map.
-fn yes(verdict: &Verdict) -> Result<(), Refusal> {
+pub(crate) fn yes(verdict: &Verdict) -> Result<(), Refusal> {
     match verdict {
         Ruling::Yes(()) => Ok(()),
         Ruling::No(why) => Err(refusal_of_map(*why)),
@@ -81,7 +81,10 @@ fn yes(verdict: &Verdict) -> Result<(), Refusal> {
 }
 
 /// The text of `key`, if it was given and is not blank.
-fn given<'a>(got: &'a std::collections::BTreeMap<String, String>, key: &str) -> Option<&'a str> {
+pub(crate) fn given<'a>(
+    got: &'a std::collections::BTreeMap<String, String>,
+    key: &str,
+) -> Option<&'a str> {
     got.get(key).map(|t| t.trim()).filter(|t| !t.is_empty())
 }
 

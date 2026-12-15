@@ -8,8 +8,8 @@ use std::sync::Arc;
 
 use fs_kernel_rights::OwnerOnly;
 use fs_kernel_types::{BasicValue as _, PersonRef};
-use fs_map_module::{LayerKinds, Maps};
-use fs_map_store::ObjectMaps;
+use fs_map_module::{LayerKinds, Maps, NoFiles, Regions, StatByRef, StateKinds};
+use fs_map_store::{ObjectMaps, ObjectRegions};
 use fs_objects::{By, OpenOptions, TursoStore};
 use fs_rpc::{Ports, Start, prepare_data_dir};
 
@@ -38,20 +38,40 @@ pub async fn build(start: &Start) -> io::Result<MapService<ObjectMaps<TursoStore
     let by = By::new(me.id.canonical(), me.clone());
     // The limits are told to the store and to every map: one value, from the composition root.
     let limits = Limits::standard();
-    let maps = ObjectMaps::new(Arc::new(store), by, LayerKinds::standard(), limits.maps);
-    Ok(build_over(maps, me, ports, limits))
+    let store = Arc::new(store);
+    let maps = ObjectMaps::new(
+        Arc::clone(&store),
+        by.clone(),
+        LayerKinds::standard(),
+        limits.maps,
+    );
+    let regions = ObjectRegions::new(store, by, StateKinds::standard(), limits.regions.record);
+    // The real adapter of the files store is a card: until it is wired in, no file is known, so no region can be finished.
+    Ok(build_over(
+        maps,
+        Box::new(regions),
+        Box::new(NoFiles),
+        me,
+        ports,
+        limits,
+    ))
 }
 
 /// The module over a store of maps (the object store, or the memory store of a test) behind the door, with the rules of `me`.
 #[must_use]
 pub fn build_over<M: Maps + 'static>(
     maps: M,
+    regions: Box<dyn Regions>,
+    files: Box<dyn StatByRef>,
     me: PersonRef,
     ports: Ports,
     limits: Limits,
 ) -> MapService<M> {
     let core = MapCore::new(
         maps,
+        regions,
+        files,
+        me.clone(),
         LayerKinds::standard(),
         limits,
         Box::new(OwnerOnly::new(me)),

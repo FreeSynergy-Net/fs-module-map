@@ -6,9 +6,10 @@ use std::sync::Arc;
 use fs_kernel_interfaces::formsource_capnp::form_source;
 use fs_kernel_rights::OwnerOnly;
 use fs_kernel_types::PersonRef;
-use fs_map_module::LayerKinds;
+use fs_map_module::region_kit::FakeFiles;
+use fs_map_module::{LayerKinds, StateKinds};
 use fs_map_service::{Limits, MapCore, MapService};
-use fs_map_store::ObjectMaps;
+use fs_map_store::{ObjectMaps, ObjectRegions};
 use fs_objects::testing::{options, owner};
 use fs_objects::{By, TursoStore};
 use fs_rpc::{ActorOfConnection, FixedPerson, Ports};
@@ -37,17 +38,6 @@ pub async fn serve_as_stranger(
     serve_with(dir, caller, fs_rpc::OsUserIsPerson, Limits::standard()).await
 }
 
-/// Maps over a volatile object store.
-pub async fn maps(limits: &Limits) -> ObjectMaps<TursoStore> {
-    let store = TursoStore::open_with(":memory:", options()).await.unwrap();
-    ObjectMaps::new(
-        Arc::new(store),
-        By::new("urn:fs:test", me()),
-        LayerKinds::standard(),
-        limits.maps,
-    )
-}
-
 /// Serve the module for `owner` on `map.sock` in `dir`; `actor` says person or bot. The rules are those of `me()`.
 pub async fn serve(
     dir: &std::path::Path,
@@ -64,8 +54,31 @@ pub async fn serve_with(
     actor: impl ActorOfConnection + 'static,
     limits: Limits,
 ) -> (std::path::PathBuf, oneshot::Sender<()>) {
+    serve_files(dir, owner, actor, limits, FakeFiles::default()).await
+}
+
+/// The same with a files store that holds what the test says (the seam of `region.finished`).
+pub async fn serve_files(
+    dir: &std::path::Path,
+    owner: PersonRef,
+    actor: impl ActorOfConnection + 'static,
+    limits: Limits,
+    files: FakeFiles,
+) -> (std::path::PathBuf, oneshot::Sender<()>) {
+    let store = Arc::new(TursoStore::open_with(":memory:", options()).await.unwrap());
+    let by = By::new("urn:fs:test", me());
+    let maps = ObjectMaps::new(
+        Arc::clone(&store),
+        by.clone(),
+        LayerKinds::standard(),
+        limits.maps,
+    );
+    let regions = ObjectRegions::new(store, by, StateKinds::standard(), limits.regions.record);
     let core = MapCore::new(
-        maps(&limits).await,
+        maps,
+        Box::new(regions),
+        Box::new(files),
+        me(),
         LayerKinds::standard(),
         limits,
         Box::new(OwnerOnly::new(me())),
