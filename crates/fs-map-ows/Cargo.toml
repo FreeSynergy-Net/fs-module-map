@@ -15,7 +15,7 @@ name = "fs_map_ows"
 [dependencies]
 fs-map-module = { path = "../fs-map-module", version = "0.0.1", registry = "freesynergy" }
 fs-kernel-types = { version = "0.1.13", registry = "freesynergy", features = ["v7"] }
-fs-interfaces = { version = "0.7.0", registry = "freesynergy" }
+fs-interfaces = { version = "0.7.1", registry = "freesynergy" }
 fs-tiles = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-tiles", rev = "266a4ef52fe8098feca6efd1804510302433b11e" }
 # The parser base: OWS Context in GeoJSON encoding is JSON; no crate for OWS Context exists (see CHANGELOG).
 serde_json = "1"
@@ -25,4 +25,4 @@ pedantic = { level = "warn", priority = -1 }
 
 [dev-dependencies]
 fs-map-module = { path = "../fs-map-module", version = "0.0.1", registry = "freesynergy", features = ["conformance"] }
-fs-kernel-decision = { version = "0.7.0", registry = "freesynergy" }
+fs-kernel-decision = { version = "0.7.1", registry = "freesynergy" }
