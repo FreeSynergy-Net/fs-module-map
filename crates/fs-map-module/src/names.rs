@@ -86,10 +86,28 @@ macro_rules! object_id {
             pub const fn object(self) -> ObjectId {
                 self.0
             }
+
+            /// The id a text names (the hyphenated form, or `urn:uuid:` in front); the edge turns text into the object once.
+            ///
+            /// # Errors
+            /// `BadId`: the text is no id of an object.
+            pub fn parse(text: &str) -> Result<Self, TypeProblem> {
+                text.trim().parse().map(Self)
+            }
+        }
+
+        impl fmt::Display for $name {
+            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+                fmt::Display::fmt(&self.0, f)
+            }
         }
     };
 }
 
+object_id! {
+    /// Pattern: Value Object - the id of one saved map (the id of its record).
+    MapId
+}
 object_id! {
     /// Pattern: Value Object - the id of one layer inside a map.
     LayerId

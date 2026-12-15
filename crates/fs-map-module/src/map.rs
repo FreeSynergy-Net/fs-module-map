@@ -43,6 +43,26 @@ impl Map {
         }
     }
 
+    /// A map read back from a store: its layers are the ones that were checked when they were added, so they are not asked
+    /// again (a limit lowered since must not make a stored map unreadable).
+    #[must_use]
+    pub const fn kept(
+        name: MapName,
+        start: StartView,
+        style: StyleName,
+        sharing: ProfileRef,
+        layers: Vec<LayerRef>,
+    ) -> Self {
+        Self {
+            name,
+            start,
+            layers,
+            style,
+            sharing,
+            limit: LayerLimit::standard(),
+        }
+    }
+
     /// The same map under another layer limit (from the settings profile of the seat).
     #[must_use]
     pub const fn with_limit(mut self, limit: LayerLimit) -> Self {

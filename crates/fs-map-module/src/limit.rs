@@ -29,3 +29,51 @@ impl LayerLimit {
         held < self.0
     }
 }
+
+/// The default cap of one stored map record, in bytes (a default as data; the service passes the profile's value).
+const DEFAULT_RECORD_BYTES: usize = 1 << 20;
+
+/// Pattern: Value Object - the most bytes one stored map record may take.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RecordLimit(usize);
+
+impl RecordLimit {
+    /// The shipped default: 1 MiB.
+    #[must_use]
+    pub const fn standard() -> Self {
+        Self(DEFAULT_RECORD_BYTES)
+    }
+
+    /// A limit of `bytes` (from a settings profile).
+    #[must_use]
+    pub const fn new(bytes: usize) -> Self {
+        Self(bytes)
+    }
+
+    /// Whether a record of `bytes` fits.
+    #[must_use]
+    pub const fn allows(self, bytes: usize) -> bool {
+        bytes <= self.0
+    }
+}
+
+/// Pattern: Parameter Object (data with a default) - what a person may set about the size of a map: the layers and the record.
+/// The default ships as data; a settings profile replaces it, and nothing picks its own limits.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MapLimits {
+    /// The most layers of one map.
+    pub layers: LayerLimit,
+    /// The biggest stored record of one map.
+    pub record: RecordLimit,
+}
+
+impl MapLimits {
+    /// The shipped defaults.
+    #[must_use]
+    pub const fn standard() -> Self {
+        Self {
+            layers: LayerLimit::standard(),
+            record: RecordLimit::standard(),
+        }
+    }
+}

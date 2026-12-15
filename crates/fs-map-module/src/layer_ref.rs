@@ -32,6 +32,13 @@ impl LayerRef {
         }
     }
 
+    /// The same layer shown or hidden (a layer read back from a store keeps what it was).
+    #[must_use]
+    pub const fn with_visibility(mut self, visibility: Visibility) -> Self {
+        self.visibility = visibility;
+        self
+    }
+
     /// The id, unique in its map.
     #[must_use]
     pub const fn id(&self) -> LayerId {

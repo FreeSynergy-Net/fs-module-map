@@ -12,6 +12,7 @@
 // interface commit, bodies follow in MP-1b
 #![allow(clippy::todo, reason = "interface commit, bodies follow in MP-1b")]
 
+pub mod content;
 mod estimate;
 mod fields;
 #[cfg(feature = "conformance")]
@@ -22,16 +23,21 @@ mod layer_ref;
 mod limit;
 mod map;
 mod map_name;
+mod memory;
 mod name_form;
 mod names;
 mod offline_region;
 mod places_layer;
+mod problem_store;
 mod progress;
 mod refusal;
 mod region_state;
 mod repeated;
 mod start_view;
 mod states;
+mod store;
+#[cfg(feature = "conformance")]
+pub mod store_kit;
 mod tiles_layer;
 
 pub use estimate::Estimate;
@@ -39,17 +45,20 @@ pub use fields::{FieldName, FieldValue, LayerRecord};
 pub use layer::Layer;
 pub use layer_kinds::{LayerKinds, LayerReader};
 pub use layer_ref::{LayerRef, Visibility};
-pub use limit::LayerLimit;
+pub use limit::{LayerLimit, MapLimits, RecordLimit};
 pub use map::Map;
 pub use map_name::{MAP_NAME_MAX, MapName};
-pub use names::{LayerId, LayerKind, RegionId, StateName, StyleName};
+pub use names::{LayerId, LayerKind, MapId, RegionId, StateName, StyleName};
 // SourceName moves to fs-tiles (card): then this line becomes `pub use fs_tiles::SourceName;` and nothing else changes.
+pub use memory::MemoryMaps;
 pub use names::SourceName;
 pub use offline_region::OfflineRegion;
 pub use places_layer::{PlacesLayer, PlacesLayerReader, PlacesQuery};
+pub use problem_store::StoreProblem;
 pub use progress::Progress;
 pub use refusal::{MapCode, Refusal, Verdict};
 pub use region_state::{Next, RegionState};
 pub use start_view::StartView;
 pub use states::{Cancelled, Downloading, Failed, Planned, Ready};
+pub use store::{MapPage, Maps, PageRequest, StoredMap};
 pub use tiles_layer::{TilesLayer, TilesLayerReader};
