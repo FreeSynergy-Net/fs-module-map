@@ -9,8 +9,11 @@ Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); s
 - [ ] MP-2: `PlacesLayer` as a stored query only (kind, group, area); the viewer resolves it with the viewer's own rights, this module never asks the place module.
 - [ ] MP-3: `OfflineRegion` with its states; `plan` counts tiles only (no source, no request); progress arrives as the module's own commands (`region.progress`, `region.finished`). Module review.
 - [ ] MP-6: import and export of OWS Context (OGC 14-055). The import is untrusted foreign JSON: size, layer count and depth limits come from data; a source named in it is only a name the person must enable. One Opus line.
-- [ ] `SourceName` moves to `fs-tiles` (its home) as soon as it is there; then this crate drops its own copy.
-- [ ] `GroupName` and `PlaceKindName` move to the modules that own them (groups, place); this crate keeps a thin name until then.
+- [ ] `SourceName` moves to `fs-tiles` (its home, separate branch there); then the one re-export line in `lib.rs` points to it and the local type goes.
+- [ ] Note: a typed `GroupRef` (like `PersonRef`) in fs-kernel-types; then the group filter of the stored places query uses it instead of the plain `Reference`.
+- [ ] The sharing profile uses `ProfileRef` of fs-interfaces; follow its rename to `ProfileKey`.
+- [ ] The drawer registry (one drawer per layer kind) and its kit row live in the map component (card at fs-kernel-components); this module only names the kinds.
+- [ ] fs-lib-tiles declares rust-version 1.99, above the project floor; it needs a written reason or a lower value (card at fs-lib-tiles). This crate follows whatever it ends at.
 - [ ] Later layer kinds, each one new object behind `Layer`: GeoJSON layer, WFS layer (needs an OGC client library).
 - [ ] Later: the Tour record (an AS2 ordered collection of place references; its stops resolve with the viewer's rights, never in this module).
 - [ ] Later: the sharing profile of a map (a rights profile as data, never a flag this module evaluates).

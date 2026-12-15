@@ -37,10 +37,9 @@ pub use layer_kinds::{LayerKinds, LayerReader};
 pub use layer_ref::{LayerRef, Visibility};
 pub use map::Map;
 pub use map_name::{MAP_NAME_MAX, MapName};
-pub use names::{
-    GroupName, LayerId, LayerKind, PackageName, PlaceKindName, RegionId, SharingProfile,
-    SourceName, StateName, StyleName,
-};
+pub use names::{LayerId, LayerKind, RegionId, StateName, StyleName};
+// SourceName moves to fs-tiles (card): then this line becomes `pub use fs_tiles::SourceName;` and nothing else changes.
+pub use names::SourceName;
 pub use offline_region::OfflineRegion;
 pub use places_layer::{PlacesLayer, PlacesLayerReader, PlacesQuery};
 pub use progress::Progress;

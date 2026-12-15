@@ -29,7 +29,14 @@ fn the_traits_are_object_safe_and_thread_safe() {
         )),
         Box::new(Failed::new(fs_tiles::TileCode::Policy)),
         Box::new(Ready::new(
-            fs_map_module::PackageName::fixed("package.demo"),
+            fs_types::FileRef {
+                iri: <fs_types::Reference as fs_types::BasicValue>::parse(
+                    "https://example.org/files/1",
+                )
+                .unwrap(),
+                sha256: [0; 32],
+                media_type: fs_types::MediaType("application/vnd.pmtiles".to_owned()),
+            },
             fs_tiles::ByteSize::new(1),
         )),
     ];

@@ -23,8 +23,6 @@ pub enum MapCode {
     NoSuchLayer,
     /// A position outside the list of layers.
     BadPosition,
-    /// The state of the region does not allow this now.
-    NotNow,
     /// A progress report that does not fit the state of the region.
     Unfit,
 }
@@ -39,7 +37,6 @@ impl ErrorCode for MapCode {
         Self::BadRecord,
         Self::NoSuchLayer,
         Self::BadPosition,
-        Self::NotNow,
         Self::Unfit,
     ];
 
@@ -51,7 +48,6 @@ impl ErrorCode for MapCode {
             Self::BadRecord => "bad-record",
             Self::NoSuchLayer => "no-such-layer",
             Self::BadPosition => "bad-position",
-            Self::NotNow => "not-now",
             Self::Unfit => "unfit",
         }
     }
@@ -117,7 +113,7 @@ impl Why for Refusal {
     fn kind(&self) -> &'static dyn ProblemKind {
         // A closed set of two kinds of problem, matched in this one place.
         match self.0 {
-            MapCode::DuplicateLayer | MapCode::NotNow | MapCode::Unfit => &Conflict,
+            MapCode::DuplicateLayer | MapCode::Unfit => &Conflict,
             MapCode::BadQuery
             | MapCode::UnknownKind
             | MapCode::BadRecord

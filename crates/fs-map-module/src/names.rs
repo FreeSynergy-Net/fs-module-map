@@ -59,29 +59,13 @@ dotted_name! {
 }
 dotted_name! {
     /// Pattern: Value Object - the ONE name of a tile source in the source list of the host (a settings key). It only names;
-    /// that the source exists is never claimed here. Home by decision: `fs-tiles` (card); defined here until it is there.
+    /// that the source exists is never claimed here. Home by decision: `fs-tiles` (card, moved there in a separate branch);
+    /// defined here until it is there. The later import is the one re-export line in `lib.rs`.
     SourceName
 }
 dotted_name! {
     /// Pattern: Value Object - the name of a map style in the style catalog (`style.map.default`); never an inline style.
     StyleName
-}
-dotted_name! {
-    /// Pattern: Value Object - the name of the rights profile that says who may see a map (data, never a flag).
-    SharingProfile
-}
-dotted_name! {
-    /// Pattern: Value Object - the name of a group, as a stored query names it. Home: the groups module (card).
-    GroupName
-}
-dotted_name! {
-    /// Pattern: Value Object - the name of a kind of place, as a stored query names it. Home: the place module (card).
-    PlaceKindName
-}
-dotted_name! {
-    /// Pattern: Value Object - the name under which the host keeps the finished package of a region on the person's own seat
-    /// (what a `Ready` region points to). The file itself and its place are the host's, never this module's.
-    PackageName
 }
 
 macro_rules! object_id {

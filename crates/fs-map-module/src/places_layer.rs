@@ -5,40 +5,40 @@
 
 use fs_geo::Bounds;
 use fs_kernel_registry::Keyed;
+use fs_types::Reference;
 use fs_types::contract_name::CheckedName;
+use fs_types::contract_name::KindName;
 
-use crate::{
-    GroupName, Layer, LayerKind, LayerReader, LayerRecord, Map, PlaceKindName, Refusal, Verdict,
-};
+use crate::{Layer, LayerKind, LayerReader, LayerRecord, Map, Refusal, Verdict};
 
 /// The kind name of [`PlacesLayer`].
 static KIND: LayerKind = LayerKind::fixed("layer.places");
 
-/// Pattern: Value Object - what a places layer asks for: places of a kind, in a group, inside an area. Kind and group may be
+/// Pattern: Value Object - what a places layer asks for: places of a kind, in a group (by the group's reference), inside an area. Kind and group may be
 /// left open; the area is always there.
 #[derive(Clone, Debug)]
 pub struct PlacesQuery {
-    kind: Option<PlaceKindName>,
-    group: Option<GroupName>,
+    kind: Option<KindName>,
+    group: Option<Reference>,
     area: Bounds,
 }
 
 impl PlacesQuery {
     /// A query for `area`, narrowed by `kind` and `group` when they are given.
     #[must_use]
-    pub const fn new(kind: Option<PlaceKindName>, group: Option<GroupName>, area: Bounds) -> Self {
+    pub const fn new(kind: Option<KindName>, group: Option<Reference>, area: Bounds) -> Self {
         Self { kind, group, area }
     }
 
     /// The kind of place asked for, if narrowed.
     #[must_use]
-    pub const fn kind(&self) -> Option<&PlaceKindName> {
+    pub const fn kind(&self) -> Option<&KindName> {
         self.kind.as_ref()
     }
 
-    /// The group asked for, if narrowed.
+    /// The group asked for, if narrowed: the group's reference (its record), never its name.
     #[must_use]
-    pub const fn group(&self) -> Option<&GroupName> {
+    pub const fn group(&self) -> Option<&Reference> {
         self.group.as_ref()
     }
 

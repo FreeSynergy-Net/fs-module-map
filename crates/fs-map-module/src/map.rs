@@ -3,7 +3,9 @@
 //! Pattern: Aggregate - a map owns its ordered layers and keeps them valid (Composite once layer groups come); it asks each
 //! layer to check itself and answers yes, no, or what is missing.
 
-use crate::{Layer, LayerId, LayerRef, MapName, SharingProfile, StartView, StyleName, Verdict};
+use fs_interfaces::object::ProfileRef;
+
+use crate::{Layer, LayerId, LayerRef, MapName, StartView, StyleName, Verdict};
 
 /// Pattern: Aggregate - what a person decided about looking at a map: the name, the starting view, the layers in drawing
 /// order (first = bottom), the style BY NAME and the sharing profile (who may see it).
@@ -13,7 +15,7 @@ pub struct Map {
     start: StartView,
     layers: Vec<LayerRef>,
     style: StyleName,
-    sharing: SharingProfile,
+    sharing: ProfileRef,
 }
 
 impl Map {
@@ -24,7 +26,7 @@ impl Map {
         name: MapName,
         start: StartView,
         style: StyleName,
-        sharing: SharingProfile,
+        sharing: ProfileRef,
     ) -> Self {
         Self {
             name,
@@ -53,9 +55,9 @@ impl Map {
         &self.style
     }
 
-    /// The rights profile that says who may see the map.
+    /// The rights profile (the released profile key) that says who may see the map.
     #[must_use]
-    pub const fn sharing(&self) -> &SharingProfile {
+    pub const fn sharing(&self) -> &ProfileRef {
         &self.sharing
     }
 

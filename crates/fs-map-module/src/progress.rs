@@ -5,7 +5,7 @@
 
 use fs_tiles::{ByteSize, TileCode, TileCount};
 
-use crate::PackageName;
+use fs_types::FileRef;
 
 /// Pattern: Value Object - one report of the host about a region order. A closed set of three reports; each state decides
 /// itself what a report means to it ([`RegionState::told`](crate::RegionState::told)), so no `match` over it leaves this crate.
@@ -19,10 +19,10 @@ pub enum Progress {
         /// Bytes written so far.
         bytes: ByteSize,
     },
-    /// The package is complete and kept under `package` on the person's own seat.
+    /// The package is complete: the host kept it as a file on the person's own seat.
     Finished {
-        /// The name the host keeps the package under.
-        package: PackageName,
+        /// The kept `PMTiles` file (a file of the files store, with its checksum).
+        file: FileRef,
         /// The size of the package.
         bytes: ByteSize,
     },

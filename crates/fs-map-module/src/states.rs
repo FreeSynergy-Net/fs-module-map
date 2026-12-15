@@ -5,7 +5,9 @@
 
 use fs_tiles::{ByteSize, TileCode, TileCount};
 
-use crate::{PackageName, Progress, RegionState, StateName, Verdict, region_state::Next};
+use fs_types::FileRef;
+
+use crate::{Progress, RegionState, StateName, Verdict, region_state::Next};
 
 macro_rules! state_name {
     ($const:ident, $word:literal) => {
@@ -50,24 +52,24 @@ impl Downloading {
     }
 }
 
-/// Pattern: State - the package is complete; it holds the name the host keeps it under (the file is the host's).
+/// Pattern: State - the package is complete; it holds the kept file (a `FileRef`; the file itself is the host's).
 #[derive(Clone, Debug)]
 pub struct Ready {
-    package: PackageName,
+    file: FileRef,
     bytes: ByteSize,
 }
 
 impl Ready {
-    /// Ready, with the package `package` of `bytes`.
+    /// Ready, with the kept file `file` of `bytes`.
     #[must_use]
-    pub const fn new(package: PackageName, bytes: ByteSize) -> Self {
-        Self { package, bytes }
+    pub const fn new(file: FileRef, bytes: ByteSize) -> Self {
+        Self { file, bytes }
     }
 
-    /// The name the host keeps the package under.
+    /// The kept file.
     #[must_use]
-    pub const fn package(&self) -> &PackageName {
-        &self.package
+    pub const fn file(&self) -> &FileRef {
+        &self.file
     }
 
     /// The size of the package.

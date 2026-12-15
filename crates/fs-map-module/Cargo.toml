@@ -15,6 +15,8 @@ name = "fs_map_module"
 [dependencies]
 # The one coordinate type (`GeoPoint`), the checked-name base, `ObjectId`, the coded errors.
 fs-types = { version = "0.1", registry = "freesynergy" }
+# The released profile key (`ProfileRef`): who may see a map.
+fs-interfaces = { version = "0.7.0", registry = "freesynergy" }
 # The decision standard: a verdict is a `Ruling`; a no is a `Why`.
 fs-kernel-decision = { version = "0.7.0", registry = "freesynergy" }
 # The one registry type (layer kinds are looked up by name).

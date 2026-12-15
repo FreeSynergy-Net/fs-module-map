@@ -12,10 +12,10 @@ use crate::{Progress, Refusal, StateName, Verdict};
 pub type Next = Ruling<Box<dyn RegionState>, Refusal>;
 
 /// Pattern: State - what a region order allows now: each state is one object (Planned, Downloading, Ready, Failed,
-/// Cancelled); a new state is a new object and the others stay untouched.
+/// Cancelled); a new state is a new object and the others stay untouched. Deviation: `cancel`, `retry` and `told` answer with
+/// the NEXT state (`Next`) instead of a bare `Verdict` (cut 6.3), and "not now" is `Ruling::NotYet`, not a code.
 ///
-/// Deviation from the cut (6.3): `cancel`, `retry` and the host's report answer with the NEXT state instead of a bare
-/// verdict, so the knowledge "what follows" stays in the state and the region only tells (Tell, don't ask). `remove` ends the
+/// Why: the answer is the next state, so the knowledge "what follows" stays in the state and the region only tells (Tell, don't ask). `remove` ends the
 /// record and has no next state, so it stays a verdict.
 pub trait RegionState: Debug + Send + Sync {
     /// The name of this state: the key of its text object, never a string compare.

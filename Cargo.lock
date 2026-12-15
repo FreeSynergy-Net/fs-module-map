@@ -319,6 +319,7 @@ name = "fs-map-module"
 version = "0.0.1"
 dependencies = [
  "fs-geo",
+ "fs-interfaces",
  "fs-kernel-decision",
  "fs-kernel-registry",
  "fs-tiles",
