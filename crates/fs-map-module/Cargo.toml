@@ -8,6 +8,8 @@ edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
 publish = ["freesynergy"]
+# The contract test reads catalog/ and texts/ at the repo root, outside the crate; it stays in the repo and is not packed.
+exclude = ["tests/catalog.rs"]
 
 [lib]
 name = "fs_map_module"
@@ -21,9 +23,8 @@ fs-interfaces = { version = "0.7.1", registry = "freesynergy" }
 fs-kernel-decision = { version = "0.7.1", registry = "freesynergy" }
 # The one registry type (layer kinds are looked up by name).
 fs-kernel-registry = { version = "0.7.1", registry = "freesynergy" }
-# Until fs-lib-geo and fs-lib-tiles are tagged: the heads on origin main (they carry the 0.7.0 pins).
-fs-geo = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-geo", rev = "cfa34c0a8fe0d469f6b5bb3abf69073328476b85" }
-fs-tiles = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-tiles", rev = "266a4ef52fe8098feca6efd1804510302433b11e" }
+fs-geo = { version = "0.0.1", registry = "freesynergy" }
+fs-tiles = { version = "0.0.1", registry = "freesynergy" }
 
 fs-kernel-storage = { version = "0.7.1", registry = "freesynergy" }
 

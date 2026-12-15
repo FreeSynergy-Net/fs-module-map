@@ -34,6 +34,7 @@ Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); s
 - [ ] `region.remove` deletes only the record: tell the host through the change feed so it can drop its PMTiles file (card here: emit the change; card at the host side: act on it).
 - [ ] A form (rows and single record) for the offline regions; today they are reached by the commands `region.list` and `region.get`.
 - [ ] The tile cap of one region (`RegionLimits::tiles()`) is a floor in code (a profile may be stricter, never wider; `RegionLimits::new` clamps); the real count rule and the terms are the host's `RegionDownload`. Read it from the settings profile with the other limits.
+- [ ] FULL review and mutation tests before V1 (whole module, store, ows and service; security finished state, CLAUDE.md section 4 hard limit 2)
 
 Prepared with the help of an AI assistant (Claude).
 - [ ] TAG GATE K1 (advisor, MP-1d): before any map tag the places become the released basic type `place` (a geo: URI, RFC 5870, WGS-84, `fs_types::Place`, `types.capnp` @7): the centre is ONE place field, a region two place fields (south-west and north-east corner); the `Text` lat/lon and west/south/east/north fields go, and forms and records follow in the same step. (Corrects the earlier card: there is no missing decimal type.)

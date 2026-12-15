@@ -7,7 +7,8 @@ repository.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-publish = ["freesynergy"]
+# UNPUBLISHED (ruling, advisor b9 15.12.): a composition root and binary; its catalog json lives at the repo root (`catalog/`), outside the crate, so it cannot be packed; ships as the CI-built package of the tag, never through the registry.
+publish = false
 
 [lib]
 name = "fs_map_service"
@@ -23,16 +24,16 @@ fs-map-store = { path = "../fs-map-store", version = "0.0.1", registry = "freesy
 fs-kernel-interfaces = { version = "0.7.1", registry = "freesynergy" }
 fs-kernel-module = { version = "0.7.1", registry = "freesynergy" }
 # The door (`Guarded`), the owner-only rights and how every module service starts.
-fs-rpc = { version = "0.6.7", registry = "freesynergy" }
-fs-kernel-rights = { version = "0.6.0", registry = "freesynergy" }
-fs-kernel-service-shell = { version = "0.6.7", registry = "freesynergy" }
+fs-rpc = { version = "0.7.0", registry = "freesynergy" }
+fs-kernel-rights = { version = "0.7.0", registry = "freesynergy" }
+fs-kernel-service-shell = { version = "0.7.0", registry = "freesynergy" }
 # The owner is the person "me" of the module person, asked from its service and never made up.
 fs-person-service = { version = "0.7.0", registry = "freesynergy", default-features = false, features = ["client"] }
 fs-kernel-types = { version = "0.1.13", registry = "freesynergy", features = ["v7"] }
 fs-kernel-decision = { version = "0.7.1", registry = "freesynergy" }
 fs-interfaces = { version = "0.7.1", registry = "freesynergy" }
-fs-geo = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-geo", rev = "cfa34c0a8fe0d469f6b5bb3abf69073328476b85" }
-fs-tiles = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-tiles", rev = "266a4ef52fe8098feca6efd1804510302433b11e" }
+fs-geo = { version = "0.0.1", registry = "freesynergy" }
+fs-tiles = { version = "0.0.1", registry = "freesynergy" }
 fs-objects = { version = "0.3", registry = "freesynergy" }
 fs-types = { version = "0.1", registry = "freesynergy" }
 capnp = "0.27"
