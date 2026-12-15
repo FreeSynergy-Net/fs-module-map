@@ -20,7 +20,7 @@ map-error-state-forbids = The state of the download does not allow that.
 map-error-too-many-tiles = The region is bigger than a region may be.
 map-error-too-many-regions = You have as many regions as you may have.
 map-error-no-such-file = There is no such file.
-map-error-file-differs = The download is ready with another file.
+map-error-file-differs = The file is not the one reported: another file, or another size.
 map-error-unfit = This report does not fit the state of the download.
 
 # The commands, their parameters and the columns (catalog/commands.json, catalog/forms.json).

@@ -34,3 +34,15 @@ fn an_unknown_state_has_no_reader() {
         fs_map_module::StateRecord::new(fs_map_module::StateName::parse("region.paused").unwrap());
     assert!(StateKinds::standard().from_as2(&record).is_err());
 }
+
+#[test]
+fn a_profile_may_be_stricter_than_the_floor_never_wider() {
+    use fs_map_module::{RecordLimit, RegionLimits};
+    let floor = RegionLimits::standard();
+    let wide = RegionLimits::new(usize::MAX, u64::MAX, RecordLimit::standard());
+    assert_eq!(wide.regions(), floor.regions());
+    assert_eq!(wide.tiles(), floor.tiles());
+    let strict = RegionLimits::new(3, 50, RecordLimit::standard());
+    assert!(strict.regions().allows_one_more(2) && !strict.regions().allows_one_more(3));
+    assert!(strict.tiles() < floor.tiles());
+}

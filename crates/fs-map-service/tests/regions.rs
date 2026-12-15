@@ -7,33 +7,12 @@
 #[macro_use]
 mod common;
 
-use common::{AREA, create_args, invoke, me, other, serve_files};
+use common::{AREA, SHA, create_args, file_args, invoke, me, other, serve_files, the_file};
 use fs_kernel_interfaces::formsource_capnp::form_source;
 use fs_map_module::region_kit::FakeFiles;
 use fs_map_service::Limits;
 use fs_rpc::OsUserIsPerson;
 use tokio::task::LocalSet;
-
-const SHA: &str = "0101010101010101010101010101010101010101010101010101010101010101";
-
-fn file_args<'a>(id: &'a str, sha: &'a str) -> Vec<(&'a str, &'a str)> {
-    vec![
-        ("id", id),
-        ("file.iri", "https://example.org/files/1"),
-        ("file.sha256", sha),
-        ("file.media-type", "application/vnd.pmtiles"),
-        ("bytes", "4096"),
-    ]
-}
-
-fn the_file() -> fs_kernel_types::FileRef {
-    fs_map_module::file_ref_of(
-        "https://example.org/files/1",
-        SHA,
-        "application/vnd.pmtiles",
-    )
-    .unwrap()
-}
 
 #[tokio::test(flavor = "current_thread")]
 async fn a_region_is_planned_counted_ordered_told_and_finished() {

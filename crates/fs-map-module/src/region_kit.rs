@@ -23,19 +23,23 @@ pub struct FakeFiles {
 }
 
 impl FakeFiles {
-    /// The fake with `file` held for `owner`.
-    ///
-    /// # Panics
-    /// Never.
+    /// The fake with `file` held for `owner`, its size unknown.
     #[must_use]
     pub fn holding(self, file: &FileRef, owner: PersonRef) -> Self {
-        self.held.lock().expect("not poisoned").push((
-            file.clone(),
-            FileStat {
-                owner,
-                bytes: ByteSize::new(1),
-            },
-        ));
+        self.keep(file, owner, None)
+    }
+
+    /// The fake with `file` held for `owner`, its size known to be `bytes`.
+    #[must_use]
+    pub fn holding_sized(self, file: &FileRef, owner: PersonRef, bytes: ByteSize) -> Self {
+        self.keep(file, owner, Some(bytes))
+    }
+
+    fn keep(self, file: &FileRef, owner: PersonRef, bytes: Option<ByteSize>) -> Self {
+        self.held
+            .lock()
+            .expect("not poisoned")
+            .push((file.clone(), FileStat { owner, bytes }));
         self
     }
 }

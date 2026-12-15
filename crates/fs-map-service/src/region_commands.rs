@@ -116,7 +116,7 @@ impl<D: Maps + 'static> MapCore<D> {
             .and_then(|t| SourceName::parse(t).map_err(|_| bad("source", "is no source name")))?;
         let (area, zooms) = area_of(&got, &self.limits.tiles)?;
         let region = OfflineRegion::new(RegionId::new(ObjectId::new()), name, area, zooms, source);
-        if region.plan().tiles() > self.limits.regions.tiles {
+        if region.plan().tiles() > self.limits.regions.tiles() {
             return Err(refusal_of_map(fs_map_module::Refusal::new(
                 MapCode::TooManyTiles,
             )));
@@ -127,7 +127,7 @@ impl<D: Maps + 'static> MapCore<D> {
             .await
             .map_err(|e| refusal_of(&e))?
             .total;
-        if !self.limits.regions.regions.allows_one_more(held) {
+        if !self.limits.regions.regions().allows_one_more(held) {
             return Err(refusal_of_map(fs_map_module::Refusal::new(
                 MapCode::TooManyRegions,
             )));
@@ -233,9 +233,15 @@ impl<D: Maps + 'static> MapCore<D> {
             .stat_by_ref(&file)
             .await
             .map_err(|e| refusal_of(&e))?;
-        if stat.is_none_or(|s| s.owner != self.owner) {
+        let Some(stat) = stat.filter(|s| s.owner == self.owner) else {
             return Err(refusal_of_map(fs_map_module::Refusal::new(
                 MapCode::NoSuchFile,
+            )));
+        };
+        // A size the files store knows must be the size the host reported; an unknown size is accepted. Nothing changes.
+        if stat.bytes.is_some_and(|known| known != bytes) {
+            return Err(refusal_of_map(fs_map_module::Refusal::new(
+                MapCode::FileDiffers,
             )));
         }
         self.region_told(&id, &Progress::Finished { file, bytes }, "region-finished")

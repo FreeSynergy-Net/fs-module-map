@@ -45,7 +45,7 @@ pub async fn build(start: &Start) -> io::Result<MapService<ObjectMaps<TursoStore
         LayerKinds::standard(),
         limits.maps,
     );
-    let regions = ObjectRegions::new(store, by, StateKinds::standard(), limits.regions.record);
+    let regions = ObjectRegions::new(store, by, StateKinds::standard(), limits.regions.record());
     // The real adapter of the files store is a card: until it is wired in, no file is known, so no region can be finished.
     Ok(build_over(
         maps,

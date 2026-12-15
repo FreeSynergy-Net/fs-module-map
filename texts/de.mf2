@@ -20,7 +20,7 @@ map-error-state-forbids = Der Zustand des Ladens erlaubt das nicht.
 map-error-too-many-tiles = Das Gebiet ist groesser, als ein Gebiet sein darf.
 map-error-too-many-regions = Du hast so viele Gebiete, wie du haben darfst.
 map-error-no-such-file = Diese Datei gibt es nicht.
-map-error-file-differs = Das Laden ist mit einer anderen Datei fertig.
+map-error-file-differs = Die Datei ist nicht die gemeldete: eine andere Datei oder eine andere Groesse.
 map-error-unfit = Diese Meldung passt nicht zum Zustand des Ladens.
 
 # Die Befehle, ihre Parameter und die Spalten (catalog/commands.json, catalog/forms.json).
