@@ -8,18 +8,19 @@ use std::sync::Mutex;
 
 use async_trait::async_trait;
 use fs_kernel_decision::Ruling;
+use fs_kernel_storage::{Entry, EntryId, Kind};
 use fs_kernel_types::{FileRef, ObjectId, PersonRef, Revision};
 use fs_tiles::ByteSize;
 
 use crate::kit::sample_region;
 use crate::{
-    FileStat, OfflineRegion, PageRequest, RecordLimit, RegionId, Regions, StatByRef, StoreProblem,
+    NotFound, OfflineRegion, PageRequest, RecordLimit, RegionId, Regions, StatByRef, StoreProblem,
 };
 
 /// Pattern: Fake - a files store that holds what a test puts in (the real adapter is a card).
 #[derive(Default)]
 pub struct FakeFiles {
-    held: Mutex<Vec<(FileRef, FileStat)>>,
+    held: Mutex<Vec<Entry>>,
 }
 
 impl FakeFiles {
@@ -36,24 +37,33 @@ impl FakeFiles {
     }
 
     fn keep(self, file: &FileRef, owner: PersonRef, bytes: Option<ByteSize>) -> Self {
-        self.held
-            .lock()
-            .expect("not poisoned")
-            .push((file.clone(), FileStat { owner, bytes }));
+        self.held.lock().expect("not poisoned").push(Entry {
+            id: EntryId("kit-file".to_owned()),
+            name: "region.pmtiles".to_owned(),
+            kind: Kind::File,
+            size: bytes.map(ByteSize::bytes),
+            modified: None,
+            media_type: Some(file.media_type.clone()),
+            file_ref: Some(file.clone()),
+            owner,
+            etag: None,
+            link_target: None,
+            generator: None,
+        });
         self
     }
 }
 
 #[async_trait]
 impl StatByRef for FakeFiles {
-    async fn stat_by_ref(&self, file: &FileRef) -> Result<Option<FileStat>, StoreProblem> {
-        Ok(self
-            .held
+    async fn stat_by_ref(&self, file: &FileRef) -> Result<Entry, NotFound> {
+        self.held
             .lock()
             .expect("not poisoned")
             .iter()
-            .find(|(held, _)| held == file)
-            .map(|(_, stat)| stat.clone()))
+            .find(|entry| entry.file_ref.as_ref() == Some(file))
+            .cloned()
+            .ok_or(NotFound)
     }
 }
 
