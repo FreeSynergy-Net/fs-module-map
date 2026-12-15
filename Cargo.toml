@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-map-module", "crates/fs-map-store", "crates/fs-map-service"]
+members = ["crates/fs-map-module", "crates/fs-map-store", "crates/fs-map-service", "crates/fs-map-ows"]
 
 [workspace.package]
 version = "0.0.1"
