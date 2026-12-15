@@ -4,7 +4,7 @@
 //! name stands in the code of a command. Nothing picks its own profile: the composition root hands the limits in.
 
 use fs_interfaces::object::ProfileRef;
-use fs_map_module::{MapLimits, StyleName};
+use fs_map_module::{MapLimits, RegionLimits, StyleName};
 use fs_tiles::TileLimits;
 
 /// How many maps a page holds: when the caller names none, and the most.
@@ -51,6 +51,8 @@ pub struct Limits {
     pub page: PageSize,
     /// The most layers of a map and the biggest record, told to every map and to the store.
     pub maps: MapLimits,
+    /// How many regions a person keeps, how big one may be (a floor of sanity) and how big its record.
+    pub regions: RegionLimits,
     /// The zoom ceiling and the other limits of the tile library (the data default of that library).
     pub tiles: TileLimits,
     /// The style of a new map that names none.
@@ -70,6 +72,7 @@ impl Limits {
         Self {
             page: PageSize::standard(),
             maps: MapLimits::standard(),
+            regions: RegionLimits::standard(),
             tiles: TileLimits::default(),
             style: StyleName::fixed("style.map.default"),
             sharing: ProfileRef::named("owner-only").expect("a valid profile name"),

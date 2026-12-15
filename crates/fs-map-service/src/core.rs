@@ -15,14 +15,18 @@ use fs_kernel_interfaces::module::{
 };
 use fs_kernel_interfaces::object::Stamped;
 use fs_kernel_module::{CommandKind, declaration, read_commands};
+use fs_kernel_types::PersonRef;
 use fs_kernel_types::Utc;
-use fs_map_module::{LayerKinds, Maps, PageRequest};
+use fs_map_module::{LayerKinds, Maps, PageRequest, Regions, StatByRef};
 
 use crate::catalog::COMMANDS;
 use crate::errors::refusal_of;
 use crate::forms::{
     COMMAND_CREATE, COMMAND_GET, COMMAND_LAYER_ADD, COMMAND_LAYER_MOVE, COMMAND_LAYER_REMOVE,
-    COMMAND_LIST, COMMAND_UPDATE, LEVEL, PROVIDER, Served, refuse, served,
+    COMMAND_LIST, COMMAND_REGION_CANCEL, COMMAND_REGION_CREATE, COMMAND_REGION_DOWNLOAD,
+    COMMAND_REGION_FAILED, COMMAND_REGION_FINISHED, COMMAND_REGION_GET, COMMAND_REGION_LIST,
+    COMMAND_REGION_PLAN, COMMAND_REGION_PROGRESS, COMMAND_REGION_REMOVE, COMMAND_REGION_RETRY,
+    COMMAND_UPDATE, LEVEL, PROVIDER, Served, refuse, served,
 };
 use crate::limits::Limits;
 use crate::rows::{row, whole};
@@ -31,6 +35,9 @@ use fs_kernel_interfaces::module::kinds;
 /// The map module over one store of maps, the limits it keeps and the rules that say who may.
 pub struct MapCore<D> {
     pub(crate) maps: D,
+    pub(crate) regions: Box<dyn Regions>,
+    pub(crate) files: Box<dyn StatByRef>,
+    pub(crate) owner: PersonRef,
     pub(crate) kinds: LayerKinds,
     pub(crate) limits: Limits,
     rules: Box<dyn RightsRules>,
@@ -41,7 +48,11 @@ pub struct MapCore<D> {
 fn declared() -> Declaration {
     // The list and the new map are about the set, a look-up and every change about one record.
     let commands = read_commands(COMMANDS, |key| match key {
-        COMMAND_LIST | COMMAND_CREATE => CommandKind::Set,
+        COMMAND_LIST
+        | COMMAND_CREATE
+        | COMMAND_REGION_LIST
+        | COMMAND_REGION_CREATE
+        | COMMAND_REGION_PLAN => CommandKind::Set,
         _ => CommandKind::Record,
     })
     .expect("the embedded commands.json reads");
@@ -49,11 +60,23 @@ fn declared() -> Declaration {
 }
 
 impl<D: Maps + 'static> MapCore<D> {
-    /// The module over `maps` with these `limits`; `rules` say who may.
+    /// The module over `maps` and the offline `regions` of the same person, the `files` seam (what the files store knows), the
+    /// `owner` (whose files may be named) and with these `limits`; `rules` say who may.
     #[must_use]
-    pub fn new(maps: D, kinds: LayerKinds, limits: Limits, rules: Box<dyn RightsRules>) -> Self {
+    pub fn new(
+        maps: D,
+        regions: Box<dyn Regions>,
+        files: Box<dyn StatByRef>,
+        owner: PersonRef,
+        kinds: LayerKinds,
+        limits: Limits,
+        rules: Box<dyn RightsRules>,
+    ) -> Self {
         Self {
             maps,
+            regions,
+            files,
+            owner,
             kinds,
             limits,
             rules,
@@ -173,6 +196,17 @@ impl<D: Maps + 'static> ModuleCore for MapCore<D> {
             COMMAND_LAYER_ADD => self.layer_add(c).await,
             COMMAND_LAYER_REMOVE => self.layer_remove(c).await,
             COMMAND_LAYER_MOVE => self.layer_move(c).await,
+            COMMAND_REGION_LIST => self.region_list(c).await,
+            COMMAND_REGION_GET => self.region_get(c).await,
+            COMMAND_REGION_PLAN => self.region_plan(c),
+            COMMAND_REGION_CREATE => self.region_create(c).await,
+            COMMAND_REGION_DOWNLOAD => self.region_start(c).await,
+            COMMAND_REGION_CANCEL => self.region_cancel(c).await,
+            COMMAND_REGION_RETRY => self.region_retry(c).await,
+            COMMAND_REGION_REMOVE => self.region_remove(c).await,
+            COMMAND_REGION_PROGRESS => self.region_progress(c).await,
+            COMMAND_REGION_FINISHED => self.region_finished(c).await,
+            COMMAND_REGION_FAILED => self.region_failed(c).await,
             other => Err(refuse(
                 kinds::UNKNOWN_COMMAND,
                 format!("no command {other:?}"),

@@ -33,6 +33,29 @@ pub const COMMAND_LAYER_REMOVE: &str = "layer.remove";
 /// `layer.move`: a layer to a position of the drawing order.
 pub const COMMAND_LAYER_MOVE: &str = "layer.move";
 
+/// `region.list`: the caller's own offline regions, a page.
+pub const COMMAND_REGION_LIST: &str = "region.list";
+/// `region.get`: one region by id (read).
+pub const COMMAND_REGION_GET: &str = "region.get";
+/// `region.plan`: the number of tiles of an area and zooms; nothing is asked and nothing is written.
+pub const COMMAND_REGION_PLAN: &str = "region.plan";
+/// `region.create`: the wish for a new offline region.
+pub const COMMAND_REGION_CREATE: &str = "region.create";
+/// `region.download`: records that the region is to be downloaded now (the host runs it).
+pub const COMMAND_REGION_DOWNLOAD: &str = "region.download";
+/// `region.cancel`: stops a planned or running order.
+pub const COMMAND_REGION_CANCEL: &str = "region.cancel";
+/// `region.retry`: runs a failed or cancelled order again.
+pub const COMMAND_REGION_RETRY: &str = "region.retry";
+/// `region.remove`: removes a region record that is not downloading.
+pub const COMMAND_REGION_REMOVE: &str = "region.remove";
+/// `region.progress`: the host tells how far the download is.
+pub const COMMAND_REGION_PROGRESS: &str = "region.progress";
+/// `region.finished`: the host tells that the download is complete and kept as a file.
+pub const COMMAND_REGION_FINISHED: &str = "region.finished";
+/// `region.failed`: the host tells that the download failed, with a code.
+pub const COMMAND_REGION_FAILED: &str = "region.failed";
+
 /// Which of its forms a key names.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Served {

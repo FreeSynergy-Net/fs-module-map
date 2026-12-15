@@ -35,9 +35,12 @@ pub(crate) fn refusal_of(why: &StoreProblem) -> Refusal {
 pub(crate) fn refusal_of_map(why: fs_map_module::Refusal) -> Refusal {
     let reason = why.code();
     let kind = match why.map_code() {
-        MapCode::DuplicateLayer | MapCode::Unfit => kinds::CONFLICT,
-        MapCode::NoSuchLayer => kinds::UNKNOWN_RECORD,
-        MapCode::TooManyLayers => kinds::REJECTED,
+        MapCode::DuplicateLayer | MapCode::Unfit | MapCode::StateForbids | MapCode::FileDiffers => {
+            kinds::CONFLICT
+        }
+        // A file that is not there and a file that is not yours are one answer: not found.
+        MapCode::NoSuchLayer | MapCode::NoSuchFile => kinds::UNKNOWN_RECORD,
+        MapCode::TooManyLayers | MapCode::TooManyTiles | MapCode::TooManyRegions => kinds::REJECTED,
         _ => kinds::BAD_ARGUMENTS,
     };
     refuse(kind, reason.as_str())
