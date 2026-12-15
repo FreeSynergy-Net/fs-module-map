@@ -6,6 +6,7 @@ Version = tag.
 
 Working version, only lightly tested, may change.
 
+- This tag publishes the library crates only; the program package of the service comes with the release caller (card, 0.0.2).
 - Review step K1 (write edge): tests that bad coordinates (latitude 91, text, empty, NaN, longitude 181, a swapped or empty box) are refused on `map.create`, `map.update`, `layer.add` and `region.create` with nothing stored; `map.update` now refuses a `lat` or `lon` that is named but empty (it was read as "unchanged"). Written with the help of Claude Sonnet 5.5 (Anthropic).
 - Slice MP-6: the crate `fs-map-ows`: import and export of OWS Context (OGC 14-055, GeoJSON encoding) for a map with its tiles layers. The import is untrusted: size, layer count and depth limits are handed in (floors in code, stricter yes, wider never), a source in the file is only a name that must be enabled by the person (never added, a URL is never followed), refusals are codes only. The export writes names only. No OWS Context crate exists; `serde_json` is the parser base. No service command yet (card). Written with the help of Claude Sonnet 5.5 (Anthropic).
 - Slice MP-1d (types): `type_registry()` with the four types `Map`, `TilesLayer`, `PlacesLayer` and `OfflineRegion` (trait `DescribesType`, labels are the words of `texts/`), the catalog file `catalog/types.bin` (written and read by `fs-types`, golden file test with `FS_BLESS=1`), the word `region.state` en/de, `metainfo.xml`. Written with the help of Claude Sonnet 5.5 (Anthropic).

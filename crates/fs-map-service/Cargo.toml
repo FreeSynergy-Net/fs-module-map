@@ -7,7 +7,7 @@ repository.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-# UNPUBLISHED (ruling, advisor b9 15.12.): a composition root and binary; its catalog json lives at the repo root (`catalog/`), outside the crate, so it cannot be packed; ships as the CI-built package of the tag, never through the registry.
+# UNPUBLISHED (ruling, advisor b9 15.12.): a composition root and binary; its catalog json lives at the repo root (`catalog/`), outside the crate, so it cannot be packed; never through the registry; the program package comes with the release caller (a 0.0.2 card), this tag publishes the library crates only.
 publish = false
 
 [lib]
