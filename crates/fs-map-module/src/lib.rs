@@ -31,9 +31,13 @@ mod places_layer;
 mod problem_store;
 mod progress;
 mod refusal;
+#[cfg(feature = "conformance")]
+mod region_sample;
 mod region_state;
 mod repeated;
 mod start_view;
+#[cfg(feature = "conformance")]
+mod state_kit;
 mod states;
 mod store;
 #[cfg(feature = "conformance")]
