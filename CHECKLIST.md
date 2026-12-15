@@ -1,0 +1,21 @@
+# Checklist: fs-module-map
+
+Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); stored as ActivityStreams 2, OWS Context only as import and export.
+
+- [ ] MP-1a: the interface commit (traits and types, `todo!()` bodies) is reviewed by an Opus trait review before any body is written.
+- [ ] MP-1b: `Map`, `TilesLayer`, the texts (en, de) and the kit rows, with bodies.
+- [ ] MP-1c: the store over the object model (fs-objects), the catalog (`commands.json`, `types.bin`, texts). Full review before a tag (rights, audience, privacy).
+- [ ] MP-1d: the service on the module kit (`ServiceStart`, `OwnerOnly`, `type_registry()`). Full review before a tag.
+- [ ] MP-2: `PlacesLayer` as a stored query only (kind, group, area); the viewer resolves it with the viewer's own rights, this module never asks the place module.
+- [ ] MP-3: `OfflineRegion` with its states; `plan` counts tiles only (no source, no request); progress arrives as the module's own commands (`region.progress`, `region.finished`). Module review.
+- [ ] MP-6: import and export of OWS Context (OGC 14-055). The import is untrusted foreign JSON: size, layer count and depth limits come from data; a source named in it is only a name the person must enable. One Opus line.
+- [ ] `SourceName` moves to `fs-tiles` (its home) as soon as it is there; then this crate drops its own copy.
+- [ ] `GroupName` and `PlaceKindName` move to the modules that own them (groups, place); this crate keeps a thin name until then.
+- [ ] Later layer kinds, each one new object behind `Layer`: GeoJSON layer, WFS layer (needs an OGC client library).
+- [ ] Later: the Tour record (an AS2 ordered collection of place references; its stops resolve with the viewer's rights, never in this module).
+- [ ] Later: the sharing profile of a map (a rights profile as data, never a flag this module evaluates).
+- [ ] Later: layer description text; a per-layer style override once the map style catalog exists.
+- [ ] Tag gates: a full review (rights, privacy, files) before the tags of MP-1c and MP-1d; the `[patch]` block goes before any tag.
+- [ ] Two lines of the host side stay in other repos: the host runs the region downloads on the person's own seat, and the host source list reads the saved regions from here.
+
+Prepared with the help of an AI assistant (Claude).
