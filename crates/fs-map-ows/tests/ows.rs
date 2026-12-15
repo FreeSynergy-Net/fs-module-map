@@ -253,7 +253,7 @@ fn the_export_writes_names_only_and_reads_back() {
     assert_eq!(out.left_out, 0);
     // the offering code is a standard identifier; no href is a URL
     assert!(
-        !out.json.contains("http"),
+        !out.json.contains("\"href\":\"http"),
         "no URL is written: {}",
         out.json
     );
