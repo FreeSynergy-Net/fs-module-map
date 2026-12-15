@@ -111,6 +111,12 @@ impl<D: Maps + 'static> MapCore<D> {
         got: &std::collections::BTreeMap<String, String>,
         old: Option<StartView>,
     ) -> Result<Option<StartView>, Refusal> {
+        // A coordinate that is named but empty is a refusal, never "left as it was" (only a coordinate not named stays).
+        for field in ["lat", "lon"] {
+            if got.contains_key(field) && given(got, field).is_none() {
+                return Err(bad(field, "is missing"));
+            }
+        }
         let (lat, lon, zoom) = (given(got, "lat"), given(got, "lon"), given(got, "zoom"));
         if old.is_some() && lat.is_none() && lon.is_none() && zoom.is_none() {
             return Ok(None);
