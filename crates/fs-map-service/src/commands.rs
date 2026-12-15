@@ -11,13 +11,13 @@ use fs_interfaces::object::ProfileRef;
 use fs_kernel_decision::Ruling;
 use fs_kernel_interfaces::module::kinds;
 use fs_kernel_interfaces::module::{Applied, Invocation, Refusal};
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::{GeoPoint, ObjectId, Revision};
 use fs_map_module::{
     FieldName, FieldValue, LayerId, LayerKind, LayerRecord, Map, MapId, MapName, Maps, PageRequest,
     StartView, StoredMap, StyleName, Verdict,
 };
 use fs_tiles::Zoom;
-use fs_types::contract_name::CheckedName;
-use fs_types::{GeoPoint, ObjectId, Revision};
 
 use crate::args::{
     ADD_HEAD, CREATE_ARGS, GET_ARGS, LIST_ARGS, MOVE_ARGS, REMOVE_ARGS, UPDATE_ARGS, bad, collect,

@@ -7,11 +7,11 @@ use std::io;
 use std::sync::Arc;
 
 use fs_kernel_rights::OwnerOnly;
+use fs_kernel_types::{BasicValue as _, PersonRef};
 use fs_map_module::{LayerKinds, Maps};
 use fs_map_store::ObjectMaps;
 use fs_objects::{By, OpenOptions, TursoStore};
 use fs_rpc::{Ports, Start, prepare_data_dir};
-use fs_types::{BasicValue as _, PersonRef};
 
 use crate::core::MapCore;
 use crate::limits::Limits;

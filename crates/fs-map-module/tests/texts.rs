@@ -4,8 +4,8 @@
 
 use std::collections::BTreeSet;
 
+use fs_kernel_types::coded::{ErrorCode, message_key};
 use fs_map_module::{LayerKinds, MapCode, Planned, RegionState};
-use fs_types::coded::{ErrorCode, message_key};
 
 fn keys(language: &str) -> BTreeSet<String> {
     let path = format!("{}/../../texts/{language}.mf2", env!("CARGO_MANIFEST_DIR"));

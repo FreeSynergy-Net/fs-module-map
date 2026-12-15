@@ -15,8 +15,8 @@ use fs_kernel_interfaces::module::{
 };
 use fs_kernel_interfaces::object::Stamped;
 use fs_kernel_module::{CommandKind, declaration, read_commands};
+use fs_kernel_types::Utc;
 use fs_map_module::{LayerKinds, Maps, PageRequest};
-use fs_types::Utc;
 
 use crate::catalog::COMMANDS;
 use crate::errors::refusal_of;

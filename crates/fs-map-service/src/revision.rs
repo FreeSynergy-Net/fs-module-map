@@ -4,7 +4,7 @@
 //! `RevisionToken` (`RecordView.revision` out, `Invocation.expect` in). This file is the only place that turns one into the other.
 
 use fs_kernel_interfaces::module::RevisionToken;
-use fs_types::Revision;
+use fs_kernel_types::Revision;
 
 /// The token a row carries for a revision.
 pub(crate) fn token_of(revision: Revision) -> Option<RevisionToken> {

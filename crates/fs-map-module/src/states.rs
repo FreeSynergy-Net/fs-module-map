@@ -5,7 +5,7 @@
 
 use fs_tiles::{ByteSize, TileCode, TileCount};
 
-use fs_types::FileRef;
+use fs_kernel_types::FileRef;
 
 use crate::{Progress, RegionState, StateName, Verdict, region_state::Next};
 

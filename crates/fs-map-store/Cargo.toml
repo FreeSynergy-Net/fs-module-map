@@ -15,13 +15,13 @@ name = "fs_map_store"
 [dependencies]
 fs-map-module = { path = "../fs-map-module", version = "0.0.1", registry = "freesynergy" }
 # The object store: every write is one unit with its log entry; the revision is `rev` of the stored object.
-fs-objects = { version = "0.2", registry = "freesynergy" }
-fs-types = { version = "0.1", registry = "freesynergy" }
+fs-objects = { version = "0.3", registry = "freesynergy" }
+fs-kernel-types = { version = "0.1.13", registry = "freesynergy" }
 async-trait = "0.1"
 
 [dev-dependencies]
 fs-map-module = { path = "../fs-map-module", version = "0.0.1", registry = "freesynergy", features = ["conformance"] }
-fs-objects = { version = "0.2", registry = "freesynergy", features = ["testing"] }
+fs-objects = { version = "0.3", registry = "freesynergy", features = ["testing"] }
 tokio = { version = "1", features = ["rt", "macros"] }
 serde_json = "1"
 

@@ -5,7 +5,7 @@
 
 use fs_tiles::{ByteSize, TileCode, TileCount};
 
-use fs_types::FileRef;
+use fs_kernel_types::FileRef;
 
 /// Pattern: Value Object - one report of the host about a region order. A closed set of three reports; each state decides
 /// itself what a report means to it ([`RegionState::told`](crate::RegionState::told)), so no `match` over it leaves this crate.

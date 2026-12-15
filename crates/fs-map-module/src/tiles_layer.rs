@@ -3,7 +3,7 @@
 //! Pattern: Strategy (a kind of `Layer`) - names the tile source to draw; holds no tile.
 
 use fs_kernel_registry::Keyed;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::repeated::not_repeated;
 use crate::{

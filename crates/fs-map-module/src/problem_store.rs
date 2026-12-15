@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use fs_types::Revision;
+use fs_kernel_types::Revision;
 
 /// A call the store does not carry out.
 #[derive(Clone, Debug, PartialEq, Eq)]

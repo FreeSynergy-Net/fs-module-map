@@ -2,8 +2,8 @@
 //!
 //! Pattern: Value Object - the centre and the zoom, both as objects.
 
+use fs_kernel_types::GeoPoint;
 use fs_tiles::Zoom;
-use fs_types::GeoPoint;
 
 /// Pattern: Value Object - the starting view of a map: the centre (`GeoPoint` of fs-kernel-types, the one coordinate type)
 /// and the zoom (`fs_tiles::Zoom`, checked against the limits by the library that owns them, not a bare number).

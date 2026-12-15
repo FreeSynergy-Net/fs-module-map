@@ -4,6 +4,7 @@ Version = tag.
 
 ## Unreleased
 
+- Pin step: `fs-kernel-types` 0.1.13 from the registry in all crates (the dev patch for kernel-types is gone; code path `fs_kernel_types`), `fs-objects` 0.3. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - Slice MP-1c (C3): the crate `fs-map-service` (`MapCore` behind `Guarded` with `OwnerOnly`, the seven commands, the forms rows and single-record, the start shell, `main.rs`), scenario tests over the socket. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - Slice MP-1c (C2): `catalog/commands.json` (map.list/get/create/update, layer.add/remove/move; no delete), `catalog/forms.json` (rows, single-record), the words en/de, a contract test. A places record also reads its edges from text. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - Slice MP-1c (C1): the port `Maps` (create, get, list, replace; the revision is `fs_types::Revision`, the `rev` of the object), `MemoryMaps`, the store kit with the privacy rows, and the crate `fs-map-store` (`ObjectMaps` over fs-objects). Pins moved to interfaces 41db408e and rpc af3f8d47. Written with the help of Claude Sonnet 5.5 (Anthropic).

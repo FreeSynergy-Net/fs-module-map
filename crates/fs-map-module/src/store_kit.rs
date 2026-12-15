@@ -6,14 +6,14 @@
 use std::future::Future;
 
 use fs_kernel_decision::Ruling;
-use fs_types::{ObjectId, Revision};
+use fs_kernel_types::{ObjectId, Revision};
 
 use crate::kit::sample_map;
 use crate::{LayerId, MapName};
 use crate::{
     Map, MapId, MapLimits, Maps, PageRequest, RecordLimit, SourceName, StoreProblem, TilesLayer,
 };
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 /// A fixed id of version 7 (a stored id must read back), different for each `n`.
 fn layer_id(n: u8) -> LayerId {

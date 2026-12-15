@@ -5,9 +5,9 @@
 //! memory store and the object store cannot differ. Primitives live only here, at the outer edge.
 
 use fs_interfaces::object::ProfileRef;
+use fs_kernel_types::GeoPoint;
+use fs_kernel_types::contract_name::CheckedName;
 use fs_tiles::{TileLimits, Zoom};
-use fs_types::GeoPoint;
-use fs_types::contract_name::CheckedName;
 use serde_json::{Map as Object, Value, json};
 
 use crate::{

@@ -4,12 +4,12 @@
 
 use std::sync::Arc;
 
+use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
 use fs_map_module::store_kit::{map_with, run};
 use fs_map_module::{LayerKinds, MapLimits, Maps};
 use fs_map_store::ObjectMaps;
 use fs_objects::testing::{options, owner};
 use fs_objects::{By, Store, TursoStore};
-use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 fn other_person() -> PersonRef {
     PersonRef {

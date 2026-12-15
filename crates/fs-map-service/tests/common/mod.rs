@@ -5,13 +5,13 @@ use std::sync::Arc;
 
 use fs_kernel_interfaces::formsource_capnp::form_source;
 use fs_kernel_rights::OwnerOnly;
+use fs_kernel_types::PersonRef;
 use fs_map_module::LayerKinds;
 use fs_map_service::{Limits, MapCore, MapService};
 use fs_map_store::ObjectMaps;
 use fs_objects::testing::{options, owner};
 use fs_objects::{By, TursoStore};
 use fs_rpc::{ActorOfConnection, FixedPerson, Ports};
-use fs_types::PersonRef;
 use tokio::sync::oneshot;
 
 /// The owner of the tests.
@@ -21,7 +21,7 @@ pub fn me() -> PersonRef {
 
 /// A second person: not the owner of the module.
 pub fn other() -> PersonRef {
-    use fs_types::{BasicValue as _, PersonArt, Reference};
+    use fs_kernel_types::{BasicValue as _, PersonArt, Reference};
     PersonRef {
         id: Reference::parse("urn:uuid:01900000-0000-7000-8000-00000000000b").unwrap(),
         art: PersonArt::Person,

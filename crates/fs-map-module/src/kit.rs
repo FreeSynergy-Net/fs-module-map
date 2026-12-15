@@ -6,9 +6,9 @@
 
 use fs_interfaces::object::ProfileRef;
 use fs_kernel_decision::Ruling;
+use fs_kernel_types::GeoPoint;
 use fs_tiles::TileLimits;
 use fs_tiles::Zoom;
-use fs_types::GeoPoint;
 
 use crate::{
     Layer, LayerId, LayerKinds, LayerLimit, LayerRecord, Map, MapCode, MapName, Refusal, StartView,
@@ -34,7 +34,7 @@ pub fn sample_map() -> Map {
 }
 
 fn id(n: u8) -> LayerId {
-    LayerId::new(fs_types::ObjectId([n; 16]))
+    LayerId::new(fs_kernel_types::ObjectId([n; 16]))
 }
 
 fn code(verdict: &Ruling<(), Refusal>) -> Option<MapCode> {

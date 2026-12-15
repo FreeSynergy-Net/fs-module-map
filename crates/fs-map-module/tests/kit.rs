@@ -3,8 +3,8 @@
 //! Pattern: Conformance Kit caller - the kit runs on the samples of each standard kind.
 
 use fs_geo::{Bounds, Latitude, Longitude};
+use fs_kernel_types::contract_name::{CheckedName, KindName};
 use fs_map_module::{Layer, LayerKinds, PlacesLayer, PlacesQuery, SourceName, TilesLayer, kit};
-use fs_types::contract_name::{CheckedName, KindName};
 
 fn samples() -> Vec<Box<dyn Layer>> {
     let area = Bounds::new(

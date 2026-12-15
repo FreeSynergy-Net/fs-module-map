@@ -4,8 +4,8 @@
 //! delivers the values as text, the revision as the token of the contract, and lists what it offers on the record.
 
 use fs_kernel_interfaces::module::{RecordView, Value};
+use fs_kernel_types::contract_name::CheckedName;
 use fs_map_module::StoredMap;
-use fs_types::contract_name::CheckedName;
 
 use crate::forms::{COMMAND_LAYER_ADD, COMMAND_LAYER_MOVE, COMMAND_LAYER_REMOVE, COMMAND_UPDATE};
 use crate::revision::token_of;

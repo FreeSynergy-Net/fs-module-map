@@ -5,7 +5,7 @@
 //! would lose data. `OfflineRegion` has no port yet (MP-3).
 
 use async_trait::async_trait;
-use fs_types::{Revision, Utc};
+use fs_kernel_types::{Revision, Utc};
 
 use crate::{Map, MapId, StoreProblem};
 

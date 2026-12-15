@@ -4,11 +4,11 @@
 
 use fs_geo::{Bounds, Latitude, Longitude};
 use fs_kernel_decision::Ruling;
+use fs_kernel_types::ObjectId;
+use fs_kernel_types::contract_name::CheckedName;
 use fs_map_module::{
     LayerId, LayerLimit, MapCode, PlacesLayer, PlacesQuery, SourceName, TilesLayer, kit,
 };
-use fs_types::ObjectId;
-use fs_types::contract_name::CheckedName;
 
 fn id(n: u8) -> LayerId {
     LayerId::new(ObjectId([n; 16]))

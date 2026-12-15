@@ -7,7 +7,7 @@
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
-use fs_types::{ObjectId, PersonRef, Revision, Utc};
+use fs_kernel_types::{ObjectId, PersonRef, Revision, Utc};
 use serde_json::Value;
 
 use crate::content::{from_value, to_value};

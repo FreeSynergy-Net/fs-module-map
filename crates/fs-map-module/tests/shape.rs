@@ -5,14 +5,14 @@
 
 use fs_geo::{Bounds, Latitude, Longitude};
 use fs_kernel_decision::{ReasonCode, Why};
+use fs_kernel_types::ObjectId;
+use fs_kernel_types::coded::ErrorCode;
+use fs_kernel_types::contract_name::CheckedName;
 use fs_map_module::{
     Cancelled, Downloading, Failed, Layer, LayerKind, MapCode, MapName, OfflineRegion, Planned,
     Ready, Refusal, RegionId, RegionState, SourceName, StyleName,
 };
 use fs_tiles::{RegionName, TileLimits, Zoom, ZoomRange};
-use fs_types::ObjectId;
-use fs_types::coded::ErrorCode;
-use fs_types::contract_name::CheckedName;
 
 fn thread_safe<T: ?Sized + Send + Sync>() {}
 
@@ -29,13 +29,13 @@ fn the_traits_are_object_safe_and_thread_safe() {
         )),
         Box::new(Failed::new(fs_tiles::TileCode::Policy)),
         Box::new(Ready::new(
-            fs_types::FileRef {
-                iri: <fs_types::Reference as fs_types::BasicValue>::parse(
+            fs_kernel_types::FileRef {
+                iri: <fs_kernel_types::Reference as fs_kernel_types::BasicValue>::parse(
                     "https://example.org/files/1",
                 )
                 .unwrap(),
                 sha256: [0; 32],
-                media_type: fs_types::MediaType("application/vnd.pmtiles".to_owned()),
+                media_type: fs_kernel_types::MediaType("application/vnd.pmtiles".to_owned()),
             },
             fs_tiles::ByteSize::new(1),
         )),

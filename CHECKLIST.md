@@ -5,8 +5,9 @@ Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); s
 - [ ] MP-1a: the interface commit (traits and types, `todo!()` bodies) is reviewed by an Opus trait review before any body is written.
 - [x] (15.12.2026) MP-1b: `Map`, `TilesLayer`, `PlacesLayer`, the registry, the texts (en, de) and the kit rows, with bodies.
 - [ ] MP-1c: the store over the object model (fs-objects) [done, 15.12.2026: crate `fs-map-store`], the catalog [done, 15.12.2026: `catalog/commands.json`, `catalog/forms.json`, texts en/de; `types.bin` still open]. Full review before a tag (rights, audience, privacy).
-- [ ] A bounded query by owner in the object model: the store reads all maps of the type and filters by owner in memory; ask for an owner filter in fs-objects.
-- [ ] The record and layer limits come from the settings profile store; until it is usable the shipped defaults (10 000 layers, 1 MiB) are handed in by the composition root.
+- [ ] BEFORE V1: mark the map records as sensitive (ADR 0029: where a person is and what they care about) once an encrypted object store exists; today the store refuses sensitive objects without encryption, so they are not marked.
+- [ ] An owner query in fs-objects: `ObjectMaps` reads all maps of the type and filters by owner in memory; ask fs-objects for an owner filter and use it.
+- [ ] The limits (layers, record size, page size, zoom ceiling, default style and sharing profile) come from the settings profile store; today `Limits::standard()` hands in the shipped defaults.
 - [ ] MP-1d: the service on the module kit [done in the crate `fs-map-service`, 15.12.2026: the module core behind `Guarded`, `OwnerOnly`, the shell start, the composition root; still open: `type_registry()` and `types.bin`, packaging]. Full review before a tag.
 - [ ] MP-2: `PlacesLayer` as a stored query only (kind, group, area); the viewer resolves it with the viewer's own rights, this module never asks the place module.
 - [ ] MP-3: `OfflineRegion` with its states; `plan` counts tiles only (no source, no request); progress arrives as the module's own commands (`region.progress`, `region.finished`). Module review.

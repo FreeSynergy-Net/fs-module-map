@@ -28,11 +28,11 @@ fs-kernel-rights = { version = "0.6.0", registry = "freesynergy" }
 fs-kernel-service-shell = { version = "0.6.7", registry = "freesynergy" }
 # The owner is the person "me" of the module person, asked from its service and never made up.
 fs-person-service = { version = "0.7.0", registry = "freesynergy", default-features = false, features = ["client"] }
-fs-types = { version = "0.1", registry = "freesynergy", features = ["v7"] }
+fs-kernel-types = { version = "0.1.13", registry = "freesynergy", features = ["v7"] }
 fs-kernel-decision = { version = "0.7.0", registry = "freesynergy" }
 fs-interfaces = { version = "0.7.0", registry = "freesynergy" }
 fs-tiles = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-tiles", rev = "266a4ef52fe8098feca6efd1804510302433b11e" }
-fs-objects = { version = "0.2", registry = "freesynergy" }
+fs-objects = { version = "0.3", registry = "freesynergy" }
 capnp = "0.27"
 capnp-rpc = "0.27"
 serde_json = "1"
@@ -40,7 +40,7 @@ tokio = { version = "1", features = ["rt"] }
 
 [dev-dependencies]
 fs-map-module = { path = "../fs-map-module", version = "0.0.1", registry = "freesynergy", features = ["conformance"] }
-fs-objects = { version = "0.2", registry = "freesynergy", features = ["testing"] }
+fs-objects = { version = "0.3", registry = "freesynergy", features = ["testing"] }
 tokio = { version = "1", features = ["rt", "net", "sync", "macros"] }
 tempfile = "3"
 

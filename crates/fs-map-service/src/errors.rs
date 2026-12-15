@@ -8,8 +8,8 @@
 
 use fs_kernel_decision::Why;
 use fs_kernel_interfaces::module::Refusal;
+use fs_kernel_types::contract_name::CheckedName;
 use fs_map_module::{MapCode, StoreProblem};
-use fs_types::contract_name::CheckedName;
 
 use crate::forms::refuse;
 use fs_kernel_interfaces::module::kinds;

@@ -6,8 +6,8 @@
 use std::borrow::Cow;
 use std::fmt;
 
-use fs_types::contract_name::CheckedName;
-use fs_types::{ObjectId, TypeProblem};
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::{ObjectId, TypeProblem};
 
 use crate::name_form::dotted;
 

@@ -9,12 +9,12 @@
 use std::sync::Arc;
 
 use async_trait::async_trait;
+use fs_kernel_types::{Revision, Utc};
 use fs_map_module::content::{MAP_TYPE, MEDIA_TYPE, from_value, to_value};
 use fs_map_module::{
     LayerKinds, Map, MapId, MapLimits, MapPage, Maps, PageRequest, StoreProblem, StoredMap,
 };
 use fs_objects::{By, Envelope, Order, Outcome, Query, Store, StoredObject, Write};
-use fs_types::{Revision, Utc};
 
 /// The maps of one person in an object store; every call acts as `by` and sees only what `by.owner` owns.
 pub struct ObjectMaps<S> {

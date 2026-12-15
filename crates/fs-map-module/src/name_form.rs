@@ -2,7 +2,7 @@
 //!
 //! Pattern: Value Object helper - the form is checked in ONE place, at run time (`parse`) and at compile time (`fixed`).
 
-use fs_types::TypeProblem;
+use fs_kernel_types::TypeProblem;
 
 /// The longest dotted name, in bytes.
 pub const DOTTED_MAX: usize = 64;

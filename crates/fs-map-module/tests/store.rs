@@ -2,9 +2,9 @@
 //!
 //! Pattern: Conformance Kit caller.
 
+use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
 use fs_map_module::store_kit::run;
 use fs_map_module::{LayerKinds, MapLimits, MemoryMaps};
-use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 fn person(last: char) -> PersonRef {
     PersonRef {

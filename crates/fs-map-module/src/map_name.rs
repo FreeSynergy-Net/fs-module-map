@@ -4,7 +4,7 @@
 
 use std::fmt;
 
-use fs_types::TypeProblem;
+use fs_kernel_types::TypeProblem;
 
 /// The longest name of a map, in characters.
 pub const MAP_NAME_MAX: usize = 80;
