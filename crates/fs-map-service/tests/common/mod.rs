@@ -200,3 +200,29 @@ pub async fn page_with(
         next,
     })
 }
+
+pub const ROWS: &str = "rows@1.0.0";
+pub const RECORD: &str = "single-record@1.2.0";
+/// The coordinates the scenarios use: a refusal must never contain them.
+pub const CREATE: [(&str, &str); 4] = [
+    ("name", " Hiking "),
+    ("lat", "52.5"),
+    ("lon", "13.4"),
+    ("zoom", "5"),
+];
+
+macro_rules! connected {
+    ($s:ident, $body:block) => {{
+        let dir = tempfile::Builder::new().prefix("fs").tempdir().unwrap();
+        LocalSet::new()
+            .run_until(async {
+                let (socket, _stop) = serve(dir.path(), me(), OsUserIsPerson).await;
+                let c = fs_rpc::connect::<form_source::Client>(&socket)
+                    .await
+                    .unwrap();
+                let $s = &c.client;
+                $body
+            })
+            .await;
+    }};
+}
