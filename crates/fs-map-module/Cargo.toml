@@ -27,7 +27,7 @@ fs-tiles = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib
 
 # The storage contract: its `Entry` carries the facts of a stored file. Git dependency (the crate is `publish = false`
 # upstream, card at fs-kernel-interfaces); the same interfaces head as the patch block.
-fs-kernel-storage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
+fs-kernel-storage = { version = "0.7.0", git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "41db408e804c9748067e6909256e42f0082677dd" }
 
 async-trait = "0.1"
 serde_json = "1"

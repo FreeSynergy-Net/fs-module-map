@@ -33,7 +33,7 @@ fs-kernel-decision = { version = "0.7.0", registry = "freesynergy" }
 fs-interfaces = { version = "0.7.0", registry = "freesynergy" }
 fs-geo = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-geo", rev = "cfa34c0a8fe0d469f6b5bb3abf69073328476b85" }
 fs-tiles = { version = "0.0.1", git = "https://github.com/FreeSynergy-Net/fs-lib-tiles", rev = "266a4ef52fe8098feca6efd1804510302433b11e" }
-fs-objects = { version = "0.3", registry = "freesynergy" }
+fs-objects = { version = "0.2", registry = "freesynergy" }
 capnp = "0.27"
 capnp-rpc = "0.27"
 serde_json = "1"
@@ -41,7 +41,7 @@ tokio = { version = "1", features = ["rt"] }
 
 [dev-dependencies]
 fs-map-module = { path = "../fs-map-module", version = "0.0.1", registry = "freesynergy", features = ["conformance"] }
-fs-objects = { version = "0.3", registry = "freesynergy", features = ["testing"] }
+fs-objects = { version = "0.2", registry = "freesynergy", features = ["testing"] }
 tokio = { version = "1", features = ["rt", "net", "sync", "macros"] }
 tempfile = "3"
 
