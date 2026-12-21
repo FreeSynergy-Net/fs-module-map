@@ -37,3 +37,38 @@ Standard behind the saved map: OGC OWS Context (OGC 14-055, GeoJSON encoding); s
 
 Prepared with the help of an AI assistant (Claude).
 - [ ] TAG GATE K1 (advisor, MP-1d): before any map tag the places become the released basic type `place` (a geo: URI, RFC 5870, WGS-84, `fs_types::Place`, `types.capnp` @7): the centre is ONE place field, a region two place fields (south-west and north-east corner); the `Text` lat/lon and west/south/east/north fields go, and forms and records follow in the same step. (Corrects the earlier card: there is no missing decimal type.)
+- [ ] 21.12. "Not now" uses the decision standard's not-yet answer · drop the map module's own not-now code so there is only one way to say it
+- [ ] 21.12. Classify the old describe folder fields and commands · every old region, layer and tour field is marked in, later, or not ours before the build
+- [ ] 21.12. Counting regions without a download request · plan counts tiles from the bounds and zoom only, the executor gives terms and limit verdicts
+- [ ] 21.12. Finished map region stored as a file reference, not a package name · a finished region is a file kept by the host; the released package-name type means a catalog package, so the file reference type is used instead
+- [ ] 21.12. First push to main only after branch CI is green · push the first commit as main only after the branch CI is green at the named commit, or land both together; the Windows caller stays on
+- [ ] 21.12. Form for offline regions
+- [ ] 21.12. Full security review of the map store and the offline download · store and service for the map module and the installer-side download need full review
+- [ ] 21.12. Later layer kinds
+- [ ] 21.12. Layer record stays a flat memento until the ActivityStreams 2 conversion · nothing is published or tagged before that conversion lands in the same bundle
+- [ ] 21.12. Map audience uses the released named-profile key · the audience is a sharing profile; reuse the released profile key (to be renamed ProfileKey by a pending rename card) instead of a new name type
+- [ ] 21.12. Map group reference by record, not by name · a group is found by its person-reference record, because names change and two groups may share one
+- [ ] 21.12. Map module main and phases MP-1a to MP-1d · main at 7930c1cb; init, bodies, service and types/packaging landed (aec040ab); the remaining MP-1 pieces are repin cards (started)
+- [ ] 21.12. Map OWS import and service commands · MP-6 OWS import landed (50639c5e); the service commands map.import and map.export (MP-6b and MP-6c) and the known-OWS list remain
+- [ ] 21.12. Map program description · the fs-maps repository becomes a description over the map module; the card is still to add to the map checklist
+- [ ] 21.12. Map repin cards and the radius for the place cards · repin cards for the map module, region forms card
+- [ ] 21.12. Map source name switch · switch to the tiles source-name type after the tiles release
+- [ ] 21.12. Map sources provider records SC-5 · provider records only after the twelve unverified facts in the sources file are closed
+- [ ] 21.12. Map sources world base package SC-4 · world base package from Natural Earth only; the licence of Protomaps is unclear
+- [ ] 21.12. Map tag gates · place type, MP-6b and MP-6c commands, picture K1 gate before any tag
+- [ ] 21.12. Map tile reader bodies for six tile kinds · reader bodies for six tile kinds not written
+- [ ] 21.12. Mark map records as sensitive before V1 · Where a person is and what they care about is sensitive; needs an encrypted object store
+- [ ] 21.12. Move SourceName to fs-lib-tiles · Its home; then one re-export line points to it
+- [ ] 21.12. MP-2: PlacesLayer as a stored query only · Viewer resolves it with the viewer's own rights; this module never asks the place module
+- [ ] 21.12. MP-6: OWS Context import and export · Import is untrusted foreign JSON; size, layer count and depth limits come from data
+- [ ] 21.12. Offline region list and saved views reveal location and need protection · privacy class same as the tile cache, named in the security review
+- [ ] 21.12. Place kind uses the released kind-name type · a place kind is a kind of place records; the checked kind-name type already exists
+- [ ] 21.12. Progress answers matched inside five states · fine while the host's closed answer set stays at three; turn into objects if it grows (for example paused, throttled)
+- [ ] 21.12. Real files adapter for the map module · Composition root uses NoFiles, so no offline region can finish until the real adapter exists
+- [ ] 21.12. Region remove announced through the change feed · region.remove tells the host through the change feed
+- [ ] 21.12. Region state returns the next state plus what is told · first map trait review says YES: each state object decides what follows and what the person is told; implementation still to build
+- [ ] 21.12. Remove the person git pin when person 0.7.0 is served · Two fs-objects versions sit in the lock; the card waits for the registry
+- [ ] 21.12. Source name check and display of a missing source · the module checks only its own part, the component shows source missing when drawing
+- [ ] 21.12. Tour record · Named in the open lines
+- [ ] 21.12. Type registry and types.bin of the service · Named in the open lines
+- [ ] 21.12. MapTour as later layer kind of fs-module-map · Idea for a later layer kind in the map module.
