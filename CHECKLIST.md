@@ -72,3 +72,14 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. Tour record · Named in the open lines
 - [ ] 21.12. Type registry and types.bin of the service · Named in the open lines
 - [ ] 21.12. MapTour as later layer kind of fs-module-map · Idea for a later layer kind in the map module.
+
+## RESHAPE ONTO THE OBJECT LAYER (28.12.2026; plan ideas/PLAN-map-module-reshape-c8.md, Advisor1 rows M1-M6 on dc0690d8)
+Rules: every head is small and goes through GitHub CI (no local build); the target family is the one `fs-module-messages` uses today: fs-kernel-types 0.2.6, fs-kernel-interfaces 0.9, fs-kernel-decision 0.8, fs-objects 0.5.1, fs-object-host 0.5, fs-record-words 0.16, fs-geo / fs-delivery / fs-tiles 0.0.2. No adapter, no shim: the old crates go in the same step that their replacement lands.
+- [ ] H1 (M1+M2): repin `fs-map-module` and `fs-map-ows` to the family above (their sources use `contract_name`, `Ruling`, `FileRef`, `GeoPoint`, `TypeProblem`, `Keyed`; compile errors come from CI); the own `PageRequest` becomes the released `fs_types` one. `fs-map-store` and `fs-map-service` are NOT repinned: they are deleted in H4.
+- [ ] H2 (M6, K1 gate): `SourceName` lives in `fs-tiles` (a branch there, release first); the centre and the two corners become `place` fields; records, forms and texts follow in the same head.
+- [ ] H3 (M4): drop `StatByRef`; a finished region keeps only the host's file reference.
+- [ ] H4 (M3): `commands.toml` sheet with the kinds `map` (name, start view place + zoom, style name, sharing profile, ordered owned part `layers`), the part kinds `tiles-layer` and `places-layer` (a stored query only), and `offline-region` (name, two place fields, zoom range, source name, state, counts, file reference); native handlers in a new crate for what the kind adds (`Layer::check`, the layer kind registry, the region transition table, the plan count, `Limits`); samples; catalog generated; the shared words add/change/delete/list/get from the host; `layer.move`, `region.plan` as module words. Delete `fs-map-store` and `fs-map-service` in the same head.
+- [ ] H5 (M5): `region.progress`, `region.finished`, `region.failed` host-only at the door, with kit rows for a person seat and an AI seat refused.
+- [ ] H6: forms (the map list, the layer list, the region list), texts as text objects, the program `fs-maps` as a zero-code description over this module.
+- [ ] Gate before any tag: full review (rights, privacy, files), the tag gates above, MP-6b and MP-6c.
+
