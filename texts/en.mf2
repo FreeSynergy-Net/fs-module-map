@@ -110,3 +110,26 @@ region.hint.code = The code of the reason the download failed
 region.hint.file-iri = Where the kept file is
 region.hint.file-sha256 = The SHA-256 of the file, as 64 hexadecimal digits
 region.hint.file-media-type = The media type of the file
+
+# the sheet commands.toml (kinds map and offline-region)
+map.layer.group = Group
+map.layer.kind = Kind of layer
+map.layer.north-east = North-east corner
+map.layer.place-kind = Kind of place
+map.layer.source = Tile source
+map.layer.south-west = South-west corner
+map.region.bytes = Bytes
+map.region.failure = Reason it failed
+map.region.file = Kept file
+map.region.max-zoom = Highest zoom
+map.region.min-zoom = Lowest zoom
+map.region.name = Name
+map.region.north-east = North-east corner
+map.region.source = Tile source
+map.region.south-west = South-west corner
+map.region.state = State
+map.region.tiles = Tiles
+map.start = Start place
+map.start-zoom = Start zoom
+map.ask.delete = Delete this map? It goes to the trash.
+map.region.ask.delete = Delete this offline region? Its kept file is dropped by the host.

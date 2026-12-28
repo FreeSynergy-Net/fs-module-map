@@ -6,6 +6,8 @@ role = "module"
 # FIRST DRAFT of the sheet (card H4 of CHECKLIST.md): modelled on the tests of fs-format-fsp (parts, one-of); the CI check-sheet is the validator.
 # KNOWN GAPS of the reader (cards at fs-format-fsp, until then plain `text` carries the value and a native checks the form):
 #   `place` (a geo: URI, RFC 5870) is no basic yet; a file reference is no basic yet; an integer has no min / max.
+# The rights rule of the whole package: only the owner reads or writes (the rule itself is data of the door; the sheet only names it).
+rights = "owner-only"
 module = "maps"
 contract = "maps"
 contract_version = "0.1.0"
@@ -23,6 +25,8 @@ object = "Map"
 names = "name"
 ai_access = "no"
 sets = [{ "set" = "records", version = 1 }, { "set" = "records.trash", version = 1 }]
+# Delete is a person's act and asks first (the trash keeps the record).
+words = [{ word = "delete", human_only = true, expect = "required", ask = "map.ask.delete" }]
 field = [
   { name = "name", basic = "text", required = true, label = "map.name" },
   { name = "start", basic = "text", required = true, label = "map.start" },
@@ -49,6 +53,7 @@ object = "OfflineRegion"
 names = "name"
 ai_access = "no"
 sets = [{ "set" = "records", version = 1 }, { "set" = "records.trash", version = 1 }]
+words = [{ word = "delete", human_only = true, expect = "required", ask = "map.region.ask.delete" }]
 field = [
   { name = "name", basic = "text", required = true, label = "map.region.name" },
   { name = "southWest", basic = "text", required = true, read_only = true, label = "map.region.south-west" },

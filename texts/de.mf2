@@ -110,3 +110,26 @@ region.hint.code = Der Code des Grundes, warum das Laden fehlschlug
 region.hint.file-iri = Wo die gehaltene Datei liegt
 region.hint.file-sha256 = Die SHA-256 der Datei, als 64 Hexziffern
 region.hint.file-media-type = Der Medientyp der Datei
+
+# the sheet commands.toml (kinds map and offline-region)
+map.layer.group = Gruppe
+map.layer.kind = Art der Ebene
+map.layer.north-east = Ecke Nordost
+map.layer.place-kind = Art des Ortes
+map.layer.source = Kachelquelle
+map.layer.south-west = Ecke Südwest
+map.region.bytes = Bytes
+map.region.failure = Grund des Scheiterns
+map.region.file = Gespeicherte Datei
+map.region.max-zoom = Höchste Zoomstufe
+map.region.min-zoom = Niedrigste Zoomstufe
+map.region.name = Name
+map.region.north-east = Ecke Nordost
+map.region.source = Kachelquelle
+map.region.south-west = Ecke Südwest
+map.region.state = Zustand
+map.region.tiles = Kacheln
+map.start = Startort
+map.start-zoom = Startzoom
+map.ask.delete = Diese Karte löschen? Sie kommt in den Papierkorb.
+map.region.ask.delete = Diese Offline-Region löschen? Ihre gespeicherte Datei entfernt der Host.
