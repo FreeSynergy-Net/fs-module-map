@@ -1,0 +1,20 @@
+[package]
+name = "fs-maps-tiles"
+description = "The maps module's tile natives: the source choice, the source catalogue with its terms, fetching and the cache, and the limits of tile work"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+# The coded errors of the core line.
+fs-core-code = { version = "0.1.0", registry = "freesynergy" }
+# The tile address, the zoom and the pure tile math (the map component uses them too).
+fs-object-tile = { version = "0.1.0", registry = "freesynergy" }
+toml = "0.9"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
