@@ -1,0 +1,64 @@
+format = "fsp/1"
+role = "module"
+# Source of the maps module's catalog: the kinds `map` and `offline-region` as DATA on the object layer (core line, ruling 28.12.2026; plan
+# ideas/PLAN-map-module-reshape-c8.md, rows M3 and M5). Nothing here is a second definition of a rule: the rules a kind needs that the host cannot know
+# (the layer check, the layer kinds, the region transition table, the tile count) are the natives of this module.
+# FIRST DRAFT of the sheet (card H4 of CHECKLIST.md): modelled on the tests of fs-format-fsp (parts, one-of); the CI check-sheet is the validator.
+# KNOWN GAPS of the reader (cards at fs-format-fsp, until then plain `text` carries the value and a native checks the form):
+#   `place` (a geo: URI, RFC 5870) is no basic yet; a file reference is no basic yet; an integer has no min / max.
+module = "maps"
+contract = "maps"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["map", "offline-region"]
+requires = [{ "module" = "person", "required" = true }]
+
+# A saved map: the person's own words as the name, the start view (a place and a zoom), the style by NAME, the sharing profile by name, and the
+# owned part `layers` (the position of a row is its order; `layer.move` moves it). A layer is a tiles layer (one source name) or a places layer
+# (a stored query: kind, group, area and nothing else; the viewer resolves it with the viewer's own rights, this module never asks the place module).
+[[kinds]]
+kind = "map"
+object = "Map"
+names = "name"
+ai_access = "no"
+sets = [{ "set" = "records", version = 1 }, { "set" = "records.trash", version = 1 }]
+field = [
+  { name = "name", basic = "text", required = true, label = "map.name" },
+  { name = "start", basic = "text", required = true, label = "map.start" },
+  { name = "startZoom", basic = "integer", required = true, label = "map.start-zoom" },
+  { name = "style", basic = "name", required = true, label = "map.style" },
+  { name = "sharing", basic = "name", required = true, label = "map.sharing" },
+]
+part = [
+  { name = "layers", max = 64, field = [
+    { name = "layer", basic = "choice", choices = ["tiles", "places"], required = true, label = "map.layer.kind" },
+    { name = "source", basic = "name", label = "map.layer.source" },
+    { name = "placeKind", basic = "name", label = "map.layer.place-kind" },
+    { name = "group", basic = "reference", target = "Group", label = "map.layer.group" },
+    { name = "southWest", basic = "text", label = "map.layer.south-west" },
+    { name = "northEast", basic = "text", label = "map.layer.north-east" } ],
+    one-of = { select = "layer", groups = { tiles = ["source"], places = ["placeKind", "group", "southWest", "northEast"] } } },
+]
+
+# An offline region: the wish for an offline package and its state. The state, the counts, the failure code and the file are written by the HOST
+# only (M5): the words `region.progress`, `region.finished` and `region.failed` are host-only, never a person's or an AI's (card H5).
+[[kinds]]
+kind = "offline-region"
+object = "OfflineRegion"
+names = "name"
+ai_access = "no"
+sets = [{ "set" = "records", version = 1 }, { "set" = "records.trash", version = 1 }]
+field = [
+  { name = "name", basic = "text", required = true, label = "map.region.name" },
+  { name = "southWest", basic = "text", required = true, read_only = true, label = "map.region.south-west" },
+  { name = "northEast", basic = "text", required = true, read_only = true, label = "map.region.north-east" },
+  { name = "minZoom", basic = "integer", required = true, read_only = true, label = "map.region.min-zoom" },
+  { name = "maxZoom", basic = "integer", required = true, read_only = true, label = "map.region.max-zoom" },
+  { name = "source", basic = "name", required = true, read_only = true, label = "map.region.source" },
+  { name = "state", basic = "choice", choices = ["planned", "downloading", "ready", "failed", "cancelled"], read_only = true, label = "map.region.state" },
+  { name = "tiles", basic = "integer", read_only = true, label = "map.region.tiles" },
+  { name = "bytes", basic = "integer", read_only = true, label = "map.region.bytes" },
+  { name = "failure", basic = "name", read_only = true, label = "map.region.failure" },
+  { name = "file", basic = "text", read_only = true, label = "map.region.file" },
+]
