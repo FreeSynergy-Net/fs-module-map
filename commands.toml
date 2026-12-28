@@ -14,7 +14,7 @@ contract_version = "0.1.0"
 scope = "own-contract"
 form_source_level = 2
 provides = ["map", "offline-region"]
-requires = [{ "module" = "person", "required" = true, "at_least" = "0.6.3" }]
+requires = [{ "module" = "person", "required" = true, "at_least" = "0.9.1" }]
 
 # A saved map: the person's own words as the name, the start view (a place and a zoom), the style by NAME, the sharing profile by name, and the
 # owned part `layers` (the position of a row is its order; `layer.move` moves it). A layer is a tiles layer (one source name) or a places layer
