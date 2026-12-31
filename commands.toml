@@ -1,0 +1,79 @@
+format = "fsp/1"
+role = "module"
+# The sheet of the map module on the core object host (conversion of the old module; frozen class sheet+natives: only the conversion lands here).
+# TWO kinds: `map` (what a person decided about looking at a map: name, start view, style, sharing, the layers in drawing order as an owned part)
+# and `offline-region` (one order to keep an area of a tile source on the device). Places are the records of the place module (references to
+# `Place`, never copies). The tile sources and their terms are natives of this module and data of its source records, not kinds of this sheet.
+# DRAFT: the generic words (create, update, delete, list, get) are the host's; the module answers only `layer.move` and `region.plan`; the
+# host-written words of a region (progress, finished, failed) need the host-only rule of the sheet grammar (card in CHECKLIST).
+module = "map"
+contract = "map"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["maps"]
+host = ">= 0.9"
+rights = "owner-only"
+requires = []
+
+# One map. Seen by its owner; sharing is a rights profile as data (never a flag this module evaluates). The centre is a place record (a point),
+# so the place of a person stays one value in one place. Layers are an ORDERED owned part (first = bottom): a tiles layer names a source, a
+# places layer is a STORED QUERY only (kind, group, area) that the viewer resolves with the viewer's own rights.
+[[kinds]]
+kind = "map"
+object = "Map"
+ai_access = "no"
+label = "map.map"
+names = "name"
+sets = [{ set = "records", version = 1 }, { set = "records.trash", version = 1 }]
+words = [
+  { word = "create", human_only = true },
+  { word = "update", human_only = true },
+  { word = "delete", human_only = true, expect = "required", ask = "map.ask.delete" },
+]
+field = [
+  { name = "name", basic = "text", required = true, label = "map.name" },
+  { name = "startCentre", basic = "reference", target = "Place", label = "map.start-centre" },
+  { name = "startZoom", basic = "integer", label = "map.start-zoom" },
+  { name = "style", basic = "text", label = "map.style" },
+  { name = "sharing", basic = "text", label = "map.sharing" },
+]
+part = [
+  { name = "layers", max = 32, field = [
+    { name = "layerKind", basic = "choice", choices = ["tiles", "places"], required = true, label = "map.layer-kind" },
+    { name = "source", basic = "text", label = "map.layer-source" },
+    { name = "placeKind", basic = "text", label = "map.layer-place-kind" },
+    { name = "group", basic = "reference", target = "Group", label = "map.layer-group" },
+    { name = "area", basic = "reference", target = "Place", label = "map.layer-area" },
+  ], one-of = { select = "layerKind", groups = { tiles = ["source"], places = ["placeKind", "group", "area"] } } },
+]
+
+# One offline region: the area (two corner places), the zoom range, the source by name and the state. The state, the counts and the file are
+# written by the host (the downloader), never by a person.
+[[kinds]]
+kind = "offline-region"
+object = "OfflineRegion"
+ai_access = "no"
+label = "map.region"
+names = "name"
+sets = [{ set = "records", version = 1 }, { set = "records.trash", version = 1 }]
+words = [
+  { word = "create", human_only = true },
+  { word = "delete", human_only = true, expect = "required", ask = "map.ask.delete-region" },
+]
+word_written = ["state", "tile-count", "byte-size", "file"]
+absent = [
+  { function = "update", reason = "map.absent.region-update" },
+]
+field = [
+  { name = "name", basic = "text", required = true, label = "map.region-name" },
+  { name = "cornerSouthWest", basic = "reference", target = "Place", required = true, label = "map.region-sw" },
+  { name = "cornerNorthEast", basic = "reference", target = "Place", required = true, label = "map.region-ne" },
+  { name = "zoomLow", basic = "integer", required = true, label = "map.region-zoom-low" },
+  { name = "zoomHigh", basic = "integer", required = true, label = "map.region-zoom-high" },
+  { name = "source", basic = "text", required = true, label = "map.region-source" },
+  { name = "state", basic = "choice", choices = ["planned", "downloading", "ready", "failed", "cancelled"], read_only = true, label = "map.region-state" },
+  { name = "tileCount", basic = "integer", read_only = true, label = "map.region-tiles" },
+  { name = "byteSize", basic = "integer", read_only = true, label = "map.region-bytes" },
+  { name = "file", basic = "text", read_only = true, label = "map.region-file" },
+]
