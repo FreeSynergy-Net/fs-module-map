@@ -72,3 +72,12 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. Tour record · Named in the open lines
 - [ ] 21.12. Type registry and types.bin of the service · Named in the open lines
 - [ ] 21.12. MapTour as later layer kind of fs-module-map · Idea for a later layer kind in the map module.
+
+## Tracks and routes (ruling of the advisor, row 15137, 31.12.2026; cards only, built after the reshape onto the object host)
+
+- [ ] 31.12. Kinds `track` and `route` are sheets of this module (no own repo until a second consumer exists); the line is the geometry value, no second line type. T1: times and heights are parts in the same order and count as the points, checked at write (counts equal, times never go backwards).
+- [ ] 31.12. T2/T3: trimming start AND end is never a display flag: a viewer who is not the owner never reads untrimmed points (the host's read path, or a trimmed copy written on the owner's side); the radius is a setting of the person, on by default; times may be coarsened too.
+- [ ] 31.12. T4: an AI sees a track only with consent per record; the kinds are sensitive by default, owner-only sight.
+- [ ] 31.12. T5: a routing or geocoding provider is the person's own setting (default none chosen, a self-hosted one first in the list); the page says the points leave this device; no requests for an AI seat; provider terms checked before any provider record.
+- [ ] 31.12. T6: GPX 1.1 and GeoJSON as format packages listed in the format directory; size caps from data; device ids and creator names dropped.
+- [ ] 31.12. T7: ride-share is a later program on top of `route` and groups, not part of maps.
